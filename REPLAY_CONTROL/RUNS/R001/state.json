@@ -91,60 +91,24 @@
     "stage": "01_INPUT_COVERAGE",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v14.csv",
-        "blob_sha": "94f51dd8176f23239f72e9f674e46d0d54a7513a",
-        "rows_total": 105,
-        "not_checked_cells": 0,
-        "commit_sha": "18885e020ea771ed96ce23052cde2286a258646a"
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v15.csv",
+        "blob_sha": "4b53c041976ebc78e153cb633f9380a9ebc99601",
+        "cells_total": 105,
+        "not_checked_cells": 0
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v5.csv",
-        "blob_sha": "6de90ff70735122d47b01ed88cb9f31c6ed3b288",
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Pace_Context_Ledger_v3.csv",
+        "blob_sha": "319b1446df75d601afe75e8ee9139adedd05cca9",
         "rows_total": 75,
-        "unique_runner_start_rows": 75,
-        "commit_sha": "63fea1d78c0bace560c6d0381297873eb4d39add"
-      },
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Workout_Ledger_v3.csv",
-        "blob_sha": "1686641639fd483878c18f5de6b7b6da2ed0da49",
-        "rows_total": 30,
-        "commit_sha": "b12d496a5203638618d7e4717256f087de0240da"
+        "profile_events": 47,
+        "primary": 2,
+        "secondary": 19,
+        "gaps": 26
       },
       {
         "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Source_Ledger_v7.csv",
         "blob_sha": "b4a78e1aef0d85ded20031808adef23230eb57be",
-        "rows_total": 54,
-        "commit_sha": "89610ceecbad31e72bfac087216484c44fb81919"
-      },
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_G_TrafficTrait_Matrix_v2.csv",
-        "blob_sha": "191f370dd73c9e8a7efd986d3dfdeaaa7586ba6a",
-        "rows_total": 90,
-        "blank_search_scope": 0,
-        "commit_sha": "4a33e71d018b4b69bfc18c69d626cc0e1ab4cb94"
-      },
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Jockey_Equipment_Matrix_v1.csv",
-        "blob_sha": "29b146d5fea3db7b7f2ac61163930e458ccae8ab",
-        "rows_total": 15,
-        "gear_gaps": 15,
-        "commit_sha": "04b6922c4ea164beab89db0eefd18397181b92a7"
-      },
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Pace_Context_Ledger_v2.csv",
-        "blob_sha": "57fe39dab0583740646e94acbacfef457a1e5516",
-        "rows_total": 75,
-        "primary_profiles": 2,
-        "secondary_profiles": 19,
-        "profile_gaps": 26,
-        "commit_sha": "6d2dcba3f768a1abbb1726f14c4e138affd72ab9"
-      },
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Race_Common_Input_Ledger_v4.csv",
-        "blob_sha": "14c1bcdebe038424526ee92d2b1e97e8615aad58",
-        "rows_total": 20,
-        "columns": 13,
-        "commit_sha": "c8422304a90ff0e10c9810b81df74b08109b9a47"
+        "rows_total": 54
       }
     ],
     "input_gate": "NOT_PASSED",
