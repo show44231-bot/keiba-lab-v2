@@ -1,0 +1,7 @@
+"order","child_ticket_id","origin","parent_pair_matrix_row_id","bet_type","combination","stake_yen","status","official_payout_per_100_yen","gross_return_yen","net_pnl_yen"
+"1","C2-T001","PARENT_BASELINE","R001-PM-101-UMAREN","馬連","12-14","3400","LOSS","0","0","-3400"
+"2","C2-T002","PARENT_BASELINE","R001-PM-011-UMAREN","馬連","1-12","3400","LOSS","0","0","-3400"
+"3","C2-T003","PARENT_BASELINE","R001-PM-076-UMAREN","馬連","7-14","3300","LOSS","0","0","-3300"
+"4","C2-T004","PARENT_BASELINE","R001-PM-008-WIDE","ワイド","1-9","3300","LOSS","0","0","-3300"
+"5","C2-T005","PARENT_BASELINE","R001-PM-005-WIDE","ワイド","1-6","3300","LOSS","0","0","-3300"
+"6","C2-T006","TRIANGLE_EDGE_ADDITION","R001-PM-013-UMAREN","馬連","1-14","3300","LOSS","0","0","-3300"
