@@ -191,3 +191,12 @@ REPLAY_CONTROL/
 ## 6. Fresh-series R001–R004隔離
 
 R001–R004の過去試行・Fresh v2を含む無効化資料は実行入力にしない。削除せず歴史記録として隔離する。現在のR001で受理できる入力は、再始動後に承認されたR001 Input Snapshot v1と、RunControlが明示的に許可したpost-reset一次照合追補のみ。R001旧評価・順位・シナリオ・PairMatrix・買い目・オッズ・Freeze・Settlementを再利用しない。GitHub移行時も、無効なFresh v2成果物を取り込まない。
+
+
+## 大容量原本の保管分離（2026-12-04 運用追補）
+
+- GitHub（本リポジトリ）はReplayの唯一の実行正本。procedure、series/run state、manifest、入力ゲート、評価/シナリオ/WST、Freeze、候補/買い目、券種別オッズ/配分、Settlement、HR-051、source ledger、参照情報と検証ハッシュを保存する。
+- 大容量の原本PDF・画像・映像・長大な資料はDropboxの `/KeibaLab_Replay_Archive` に保管する。GitHubには原本バイナリを重複保存せず、Dropboxのパス/file_id、ファイル名、サイズ、更新日時、取得可能なcontent_hash、および算出可能なSHA-256をsource ledger/manifestに記録する。
+- Dropbox資料は実際にアクセスし、内容を確認できた場合のみ入力として採用する。参照先不明・取得不能・内容未確認は `SOURCE_GAP` とし、ChatGPT Library、会話、ローカル草稿を正本の代替にしない。
+- Dropbox保管はGitHub正本を置き換えない。既存のR001受理済み4入力ファイルはGitHub上の正本を維持し、明示承認なしに移動・削除・上書きしない。
+- 本追補は保存先と参照管理の運用のみを定める。予想ロジック、評価基準、工程順序、候補選定、券種、資金配分規則は変更しない。
