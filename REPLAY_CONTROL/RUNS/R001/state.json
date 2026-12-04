@@ -52,14 +52,14 @@
     "past_run_rows_required": 75,
     "past_run_rows_primary_crosschecked": 33,
     "remaining_primary_crosscheck_rows": 42,
-    "runner_group_cells_with_not_checked": 30
+    "runner_group_cells_with_not_checked": 0
   },
   "child_branches": {
     "branch_01_selection_losers": "WAITING",
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue primary verification of 42 remaining prior-start rows. Separately resolve 30 NOT_CHECKED runner-group cells. INPUT_GATE remains NOT_PASSED.",
+  "next_action": "Continue Stage 01 completion across all accepted input groups and resolve remaining source gaps/statuses; then run INPUT_GATE against the complete 105-cell matrix and 75-row ledger. Do not begin A-H until gate passes.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
@@ -67,16 +67,19 @@
   "canonical_readback_verified_at": "2026-12-05T02:30:00+09:00",
   "last_checkpoint": {
     "stage": "01_INPUT_COVERAGE",
-    "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v5.csv",
-    "artifact_blob_sha": "6de90ff70735122d47b01ed88cb9f31c6ed3b288",
-    "ledger_rows": 75,
-    "unique_runner_start_rows": 75,
-    "primary_crosschecked_rows": 33,
-    "remaining_primary_crosscheck_rows": 42,
-    "run3_source_addendum": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Primary_Historical_Form_Crosscheck_Run3_Addendum.md",
-    "run3_source_addendum_blob_sha": "5ff44e93f2b91b8ff4d40b28bc317b9e2ed255f7",
-    "manifest_commit_sha": "b95408fbe5df4ba561f80aa2aa2ed86731c1ce7e",
+    "artifacts": [
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v5.csv",
+        "commit_sha": "8704059ef8819f1dd4e13ce3c48ac6de8672450f",
+        "cells_total": 105,
+        "not_checked_cells": 0
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_G_TrafficAndPosition_Evidence_Run4_Addendum_20261205.md",
+        "commit_sha": "3a31f7389ffe84e0abb2c94f7e6394a19d6712e8"
+      }
+    ],
     "input_gate": "NOT_PASSED",
-    "saved_at": "2026-12-05T07:20:00+09:00"
+    "saved_at": "2026-12-05T08:00:00+09:00"
   }
 }
