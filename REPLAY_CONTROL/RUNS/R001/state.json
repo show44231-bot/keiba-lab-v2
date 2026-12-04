@@ -50,8 +50,8 @@
     "runners": 15,
     "runner_data_groups_required": 105,
     "past_run_rows_required": 75,
-    "past_run_rows_primary_crosschecked": 28,
-    "remaining_primary_crosscheck_rows": 47,
+    "past_run_rows_primary_crosschecked": 33,
+    "remaining_primary_crosscheck_rows": 42,
     "runner_group_cells_with_not_checked": 30
   },
   "child_branches": {
@@ -59,7 +59,7 @@
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue primary verification of 47 remaining prior-start rows and resolve 30 NOT_CHECKED cells. Use CORRECTION_001 count audit; INPUT_GATE remains NOT_PASSED.",
+  "next_action": "Continue primary verification of 42 remaining prior-start rows. Separately resolve 30 NOT_CHECKED runner-group cells. INPUT_GATE remains NOT_PASSED.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
@@ -67,16 +67,16 @@
   "canonical_readback_verified_at": "2026-12-05T02:30:00+09:00",
   "last_checkpoint": {
     "stage": "01_INPUT_COVERAGE",
-    "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v4.csv",
-    "artifact_blob_sha": "dc657ca7dcd794526a567c3da76d0abf5c2dd82e",
+    "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v5.csv",
+    "artifact_blob_sha": "6de90ff70735122d47b01ed88cb9f31c6ed3b288",
     "ledger_rows": 75,
     "unique_runner_start_rows": 75,
-    "primary_crosschecked_rows": 28,
-    "remaining_primary_crosscheck_rows": 47,
-    "correction_artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/CORRECTION_001_LedgerCountAudit_20261205.md",
-    "correction_blob_sha": "2d07a093a2543dc1d75af8d3bf907a2ea4f4a780",
-    "manifest_commit_sha": "e0f7791290fd117f9c5c2f3c10acab4195429ac8",
+    "primary_crosschecked_rows": 33,
+    "remaining_primary_crosscheck_rows": 42,
+    "run3_source_addendum": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Primary_Historical_Form_Crosscheck_Run3_Addendum.md",
+    "run3_source_addendum_blob_sha": "5ff44e93f2b91b8ff4d40b28bc317b9e2ed255f7",
+    "manifest_commit_sha": "b95408fbe5df4ba561f80aa2aa2ed86731c1ce7e",
     "input_gate": "NOT_PASSED",
-    "saved_at": "2026-12-05T07:12:00+09:00"
+    "saved_at": "2026-12-05T07:20:00+09:00"
   }
 }
