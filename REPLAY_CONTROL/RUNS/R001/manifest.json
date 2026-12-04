@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "replay_id": "R001",
   "procedure_version": "1.0.0",
-  "state": "ALLOCATION_COMPLETE_RESULT_RELEASE_READY",
+  "state": "PARENT_COMPLETE_CHILD_BRANCHES_READY",
   "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
   "input_artifacts": [
     {
@@ -664,7 +664,7 @@
     "status": "FOLDER_CREATED_EMPTY_NO_SOURCE_FILES_MOVED",
     "policy": "REPLAY_CONTROL/ARCHIVE_LAYOUT_v1.0.0.md"
   },
-  "last_updated": "2026-12-05T08:45:00+09:00",
+  "last_updated": "2026-12-05T09:00:00+09:00",
   "stage_artifacts": [
     {
       "path": "REPLAY_CONTROL/RUNS/R001/03_AH_FULL_FIELD/R001_AH_FullField_Evaluation_v1.md",
@@ -766,6 +766,40 @@
       "classification": "STAGE_10_ALLOCATION_VALIDATION",
       "total_yen": 20000,
       "commit_sha": "205321c9a06a022c0e25cd77eb512fce44d8e1f0"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/11_RESULT/R001_ResultRelease_v1.md",
+      "blob_sha": "e0e1ed95caedc50aa896f68f335f92f2ebfede09",
+      "classification": "STAGE_11_OFFICIAL_JRA_RESULT_RELEASED_AFTER_FREEZES",
+      "source": "JRA official result",
+      "commit_sha": "3e068e1d33a4bfee0cfb586e90bd8da543fa19ce"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/11_RESULT/R001_Settlement_v1.csv",
+      "blob_sha": "1e7d4f96da14a9a68437e94395ff4ce3335da945",
+      "classification": "STAGE_11_SETTLEMENT_5_LOSSES_0_RETURN",
+      "rows": 5,
+      "investment_yen": 20000,
+      "return_yen": 0,
+      "net_yen": -20000,
+      "commit_sha": "ff1dc672c50aa6faa8a57faa53b08d460afffe6e"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/11_RESULT/R001_Settlement_v1.md",
+      "blob_sha": "cdea02d9e2e3f840470a0e3f4b426575465d8ffb",
+      "classification": "STAGE_11_SETTLEMENT_SUMMARY",
+      "investment_yen": 20000,
+      "return_yen": 0,
+      "net_yen": -20000,
+      "commit_sha": "eb4db6150531af0dad6459b4d845a27c92f75271"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/12_HR051/R001_HR-051_v1.md",
+      "blob_sha": "48d89b929081ef36acaa7e7b02b6074cc965c7d5",
+      "classification": "STAGE_12_HR051_COMPLETE_13_SECTIONS",
+      "sections": 13,
+      "all_runner_popularity_odds": 15,
+      "commit_sha": "7ebddf5896a1b686d56525b2f1c2d7aea5a19869"
     }
   ]
 }
