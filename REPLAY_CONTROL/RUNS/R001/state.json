@@ -110,9 +110,14 @@
         "commit_sha": "eb4db6150531af0dad6459b4d845a27c92f75271"
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/12_HR051/R001_HR-051_v1.md",
-        "blob_sha": "48d89b929081ef36acaa7e7b02b6074cc965c7d5",
-        "commit_sha": "7ebddf5896a1b686d56525b2f1c2d7aea5a19869"
+        "path": "REPLAY_CONTROL/RUNS/R001/12_HR051/R001_HR-051_v2.md",
+        "blob_sha": "9c763a2ac47858c77e2898c7857744af13f1d0e4",
+        "commit_sha": "7af8d71a65c7e3331231b73ac81c894c6e4a5e7b"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/12_HR051/CORRECTION_009_HR051_NetROI_20261205.md",
+        "blob_sha": "651f3ac31d2c597f9de82e831ff5ab6628de867e",
+        "commit_sha": "f1d75f9226b9e709076fcd3f246098e86e5eab80"
       }
     ],
     "parent_complete": true,
@@ -122,7 +127,8 @@
       "branch_03_popularity_longshots": "WAITING_FOR_BRANCH_02"
     },
     "r002_unlocked": false,
-    "saved_at": "2026-12-05"
+    "saved_at": "2026-12-05",
+    "hr051_current_version": "v2"
   },
-  "last_updated": "2026-12-05T09:00:00+09:00"
+  "last_updated": "2026-12-05T09:15:00+09:00"
 }
