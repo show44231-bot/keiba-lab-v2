@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "replay_id": "R001",
   "procedure_version": "1.0.0",
-  "state": "PARENT_COMPLETE_CHILD_BRANCHES_READY",
+  "state": "R001_COMPLETE",
   "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
   "input_artifacts": [
     {
@@ -664,7 +664,7 @@
     "status": "FOLDER_CREATED_EMPTY_NO_SOURCE_FILES_MOVED",
     "policy": "REPLAY_CONTROL/ARCHIVE_LAYOUT_v1.0.0.md"
   },
-  "last_updated": "2026-12-05T09:15:00+09:00",
+  "last_updated": "2026-12-05T09:40:00+09:00",
   "stage_artifacts": [
     {
       "path": "REPLAY_CONTROL/RUNS/R001/03_AH_FULL_FIELD/R001_AH_FullField_Evaluation_v1.md",
@@ -819,6 +819,18 @@
       "path": "REPLAY_CONTROL/RUNS/R001/03_AH/CORRECTION_008_SourceLedgerS016_HorseCount_20261205.md",
       "blob_sha": "7ab9f9da8783644d09a27a035dfc8eb9552c34df",
       "classification": "SOURCE_LEDGER_S016_METADATA_CORRECTION_ONLY_NO_AH_RANK_CHANGE"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/R001_ParentIndex_v1.md",
+      "blob_sha": "be6bc0d870a83bd5546f44932fc9b0e68e5b36af",
+      "classification": "R001_PARENT_INDEX; PARENT_AND_CHILD_BRANCHES_COMPLETE",
+      "commit_sha": "b5d74508d335f1eee941c7c2c6fade6423eae04e"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/99_CHILD_CHASING/R001_ChildBranches_Completion_v1.md",
+      "blob_sha": "c86fdf9c2e4b7a0dca4b7a6b9f6e7d0a00000000",
+      "classification": "ALL_THREE_CHILD_BRANCHES_COMPLETE",
+      "commit_sha": "4ebbda229fee1bc8e023577186ba405ad0fa67ad"
     }
   ],
   "noncanonical_artifacts": [
@@ -877,5 +889,12 @@
       "status": "NONCANONICAL_DUPLICATE_DO_NOT_USE",
       "reason": "Use canonical 11_RESULT/R001_Settlement_v1.csv."
     }
-  ]
+  ],
+  "child_branches": {
+    "branch_01_selection_losers": "COMPLETE",
+    "branch_02_triangle_pairs": "COMPLETE",
+    "branch_03_popularity_longshots": "COMPLETE"
+  },
+  "next_replay": "R002",
+  "next_replay_status": "UNLOCKED_NOT_STARTED"
 }
