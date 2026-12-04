@@ -1,0 +1,6 @@
+"order","ticket_id","pair_matrix_row_id","bet_type","combination","stake_yen","official_hit_status","official_payout_per_100_yen","gross_return_yen","net_pnl_yen","settlement_source"
+"1","T001","R001-PM-101-UMAREN","馬連","12-14","4000","LOSS","0","0","-4000","JRA official result: 馬連 4-7"
+"2","T002","R001-PM-011-UMAREN","馬連","1-12","4000","LOSS","0","0","-4000","JRA official result: 馬連 4-7"
+"3","T003","R001-PM-076-UMAREN","馬連","7-14","4000","LOSS","0","0","-4000","JRA official result: 馬連 4-7"
+"4","T004","R001-PM-008-WIDE","ワイド","1-9","4000","LOSS","0","0","-4000","JRA official result: wide 4-7 / 7-9 / 4-9"
+"5","T005","R001-PM-005-WIDE","ワイド","1-6","4000","LOSS","0","0","-4000","JRA official result: wide 4-7 / 7-9 / 4-9"
