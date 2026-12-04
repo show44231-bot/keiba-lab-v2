@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "active_replay_id": "R001",
+  "sequence_lock": [
+    "R001"
+  ],
+  "next_replay_locked": true,
+  "procedure_version": "1.0.0",
+  "repository": "show44231-bot/keiba-lab-v2",
+  "default_branch": "main",
+  "active_state_path": "REPLAY_CONTROL/RUNS/R001/state.json",
+  "parent_child_gate": "R001 parent complete AND child branches 01,02,03 complete before R002 unlock",
+  "cross_replay_pnl": "DISABLED_FOR_FRESH_SERIES",
+  "updated_at": "2026-12-04T14:26:00Z"
+}
