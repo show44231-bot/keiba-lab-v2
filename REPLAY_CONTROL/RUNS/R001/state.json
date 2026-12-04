@@ -74,14 +74,16 @@
     "race_common_search_gaps": 2,
     "g_trait_rows_with_search_scope": 90,
     "race_lap_profiles_primary": 2,
-    "race_lap_profiles_secondary": 19
+    "race_lap_profiles_secondary": 19,
+    "g_trait_primary_event_rows": 4,
+    "g_trait_secondary_event_rows": 4
   },
   "child_branches": {
     "branch_01_selection_losers": "WAITING",
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Execute the full Stage 02 INPUT_GATE precheck using Coverage v14, Past Run Ledger v5, corrected Workout Ledger v3, RaceDay Weight Ledger v1, Source Ledger v7, G Trait Matrix v2, Jockey/Equipment Matrix v1, Pace Context Ledger v2, and Race Common Input Ledger v4. Re-read every referenced GitHub artifact and verify all 15×7 cells, 75 individual prior starts, 30 workouts, 90 G trait rows, 15 jockey/equipment rows, 75 pace-context rows, 20 common fields, source/time attribution, row widths, and explicit researched gaps. Do not treat missing values as facts. If and only if every exact Stage 02 condition passes, record INPUT_GATE PASS and proceed directly to A-H for all 15 runners.",
+  "next_action": "Execute the full Stage 02 INPUT_GATE precheck using Coverage v16, Past Run Ledger v5, Workout Ledger v3, RaceDay Weight Ledger v1, Source Ledger v7, G Traffic Trait Matrix v3, Jockey/Equipment Matrix v1, Pace Context Ledger v3, and Race Common Input Ledger v5. Re-read every referenced GitHub artifact and verify all 15×7 cells, 75 individual prior starts, 30 workouts, 90 G trait rows (4 primary, 4 secondary, 82 researched gaps), 15 jockey/equipment rows, 75 pace-context rows, 20 common fields, source/time attribution, row widths, and explicit researched gaps. Do not treat missing values as facts. If and only if every exact Stage 02 condition passes, record INPUT_GATE PASS and proceed directly to A-H for all 15 runners.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
@@ -91,28 +93,73 @@
     "stage": "01_INPUT_COVERAGE",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v15.csv",
-        "blob_sha": "4b53c041976ebc78e153cb633f9380a9ebc99601",
-        "cells_total": 105,
-        "not_checked_cells": 0
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v16.csv",
+        "blob_sha": "b30ae1b4d3636a3b31c3f826b016e98872f12adc",
+        "rows_total": 105,
+        "not_checked_cells": 0,
+        "commit_sha": "4cd9304f7423e58e944ae38ea179d24ac68f0dd0"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v5.csv",
+        "blob_sha": "6de90ff70735122d47b01ed88cb9f31c6ed3b288",
+        "rows_total": 75,
+        "unique_runner_start_rows": 75,
+        "commit_sha": "63fea1d78c0bace560c6d0381297873eb4d39add"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Workout_Ledger_v3.csv",
+        "blob_sha": "1686641639fd483878c18f5de6b7b6da2ed0da49",
+        "rows_total": 30,
+        "commit_sha": "b12d496a5203638618d7e4717256f087de0240da"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_RaceDay_Weight_Ledger_v1.csv",
+        "blob_sha": "de4f6d11e3ee449c3d74f70072513023beaf4aa9",
+        "rows_total": 15,
+        "commit_sha": "98f06f2e1569466549224fabc1a4f720e870209e"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Source_Ledger_v7.csv",
+        "blob_sha": "b4a78e1aef0d85ded20031808adef23230eb57be",
+        "rows_total": 54,
+        "commit_sha": "89610ceecbad31e72bfac087216484c44fb81919"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_G_TrafficTrait_Matrix_v3.csv",
+        "blob_sha": "edac3b128bf4892e49627269ea8b8bee3fb245ef",
+        "rows_total": 90,
+        "primary_event_facts": 4,
+        "secondary_event_facts": 4,
+        "not_available_after_search": 82,
+        "commit_sha": "cca449d41bd25579c4fd13310f146ff801f728e9"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Jockey_Equipment_Matrix_v1.csv",
+        "blob_sha": "29b146d5fea3db7b7f2ac61163930e458ccae8ab",
+        "rows_total": 15,
+        "gear_gaps": 15,
+        "commit_sha": "04b6922c4ea164beab89db0eefd18397181b92a7"
       },
       {
         "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Pace_Context_Ledger_v3.csv",
         "blob_sha": "319b1446df75d601afe75e8ee9139adedd05cca9",
         "rows_total": 75,
-        "profile_events": 47,
-        "primary": 2,
-        "secondary": 19,
-        "gaps": 26
+        "event_profiles": 47,
+        "primary_events": 2,
+        "secondary_events": 19,
+        "gap_events": 26,
+        "commit_sha": "95182f45e87c303206fd35e59309fd70a3e2a827"
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Source_Ledger_v7.csv",
-        "blob_sha": "b4a78e1aef0d85ded20031808adef23230eb57be",
-        "rows_total": 54
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Race_Common_Input_Ledger_v5.csv",
+        "blob_sha": "c7e41387b6310cf28b3297982ead9ce421c0792a",
+        "rows_total": 20,
+        "columns": 13,
+        "commit_sha": "0a77c4df69432366495b511e3d988710cbef8746"
       }
     ],
     "input_gate": "NOT_PASSED",
     "saved_at": "2026-12-05"
   },
-  "last_updated": "2026-12-05T07:56:00+09:00"
+  "last_updated": "2026-12-05T07:58:00+09:00"
 }
