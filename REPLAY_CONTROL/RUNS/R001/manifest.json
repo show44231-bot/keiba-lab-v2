@@ -38,11 +38,18 @@
       "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v1.csv",
       "blob_sha": "ad515a312a85a6408e185d50959fe80969f6acde",
       "classification": "105_CELL_EVIDENCE_COVERAGE_MATRIX"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse04_PrimaryCrosscheck_20261205.md",
+      "blob_sha": "d98337ac8e6e87ba7db0a96b13c5c4a801d7e61a",
+      "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION",
+      "rows_added": 4,
+      "runner": "04"
     }
   ],
   "stage_freezes": [],
   "result_access": "LOCKED",
-  "notes": "No Fresh v2 forecasts, ticket selections, odds, freezes or settlements are accepted.",
+  "notes": "No Fresh v2 forecasts, ticket selections, odds, freezes or settlements are accepted. R001 #4 primary historical-form cross-check added 2026-12-05; 29/75 prior-run rows primary-verified; INPUT_GATE remains NOT_PASSED.",
   "canonical_write_readback_verified": true,
   "procedure_blob_sha": "934cae6ee4631b11ae7fdf122254e47bda6eb3f2",
   "templates": [
