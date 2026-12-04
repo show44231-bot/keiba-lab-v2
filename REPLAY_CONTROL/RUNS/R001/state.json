@@ -59,7 +59,7 @@
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue primary verification of the remaining 43 prior-start rows and resolve 30 NOT_CHECKED runner-group cells; do not start evaluation stages before INPUT_GATE.",
+  "next_action": "Use corrected Past Run Ledger v4 and Coverage v4 only. Continue primary verification of 43 remaining prior-start rows and resolve 30 NOT_CHECKED cells. INPUT_GATE remains NOT_PASSED.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
@@ -67,16 +67,17 @@
   "canonical_readback_verified_at": "2026-12-05T02:30:00+09:00",
   "last_checkpoint": {
     "stage": "01_INPUT_COVERAGE",
-    "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v3.csv",
-    "artifact_commit_sha": "16e1918c8ce70680ba3116974a014158650d2120",
-    "artifact_blob_sha": null,
-    "coverage_artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v3.csv",
-    "coverage_commit_sha": "62a1c952f2a088e85ad38c4d80a969fb32851f01",
-    "ledger_integration": "COMPLETED",
+    "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v4.csv",
+    "artifact_commit_sha": "8b4b8c1efde6165e17c0d93eefc52c46f5764152",
+    "coverage_artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v4.csv",
+    "coverage_commit_sha": "32dc410978732ad87294b0387801cef3f2e05e97",
+    "ledger_rows": 75,
     "primary_crosschecked_rows": 32,
     "remaining_primary_crosscheck_rows": 43,
+    "prior_v3": "SUPERSEDED_CORRECTION_DUPLICATE_ROW",
+    "ledger_integration": "COMPLETED_CORRECTED",
     "input_gate": "NOT_PASSED",
-    "saved_at": "2026-12-05T03:31:00+09:00",
-    "manifest_commit_sha": "30b59099d578e1c8c6cc703291c9fdf77a42a3d9"
+    "manifest_commit_sha": "94caf7fd45bd335254cd3ace0f666f8bba324663",
+    "saved_at": "2026-12-05T03:31:30+09:00"
   }
 }
