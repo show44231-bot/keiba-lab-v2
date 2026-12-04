@@ -50,8 +50,8 @@
     "runners": 15,
     "runner_data_groups_required": 105,
     "past_run_rows_required": 75,
-    "past_run_rows_primary_crosschecked": 31,
-    "remaining_primary_crosscheck_rows": 44,
+    "past_run_rows_primary_crosschecked": 32,
+    "remaining_primary_crosscheck_rows": 43,
     "runner_group_cells_with_not_checked": 30
   },
   "child_branches": {
@@ -59,7 +59,7 @@
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Integrate the accepted #6 Osaka Cup primary cross-check into a new Past Run Ledger and Coverage Matrix version, then continue remaining 43 unverified prior-start rows and 30 NOT_CHECKED runner-group cells.",
+  "next_action": "Continue primary verification of the remaining 43 prior-start rows and resolve 30 NOT_CHECKED runner-group cells; do not start evaluation stages before INPUT_GATE.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
@@ -67,15 +67,16 @@
   "canonical_readback_verified_at": "2026-12-05T02:30:00+09:00",
   "last_checkpoint": {
     "stage": "01_INPUT_COVERAGE",
-    "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse06_PrimaryCrosscheck_20261205.md",
-    "artifact_blob_sha": "52d21c1b7fa601ad2b4d59357b53c9580cac8b91",
-    "rows_added_pending_ledger_integration": 1,
-    "primary_crosschecked_rows_in_ledger": 31,
-    "ledger_integration": "PENDING",
+    "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v3.csv",
+    "artifact_commit_sha": "16e1918c8ce70680ba3116974a014158650d2120",
+    "artifact_blob_sha": null,
+    "coverage_artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v3.csv",
+    "coverage_commit_sha": "62a1c952f2a088e85ad38c4d80a969fb32851f01",
+    "ledger_integration": "COMPLETED",
+    "primary_crosschecked_rows": 32,
+    "remaining_primary_crosscheck_rows": 43,
     "input_gate": "NOT_PASSED",
-    "saved_at": "2026-12-05T02:30:00+09:00",
-    "artifact_commit_sha": "fc700640bf73794a741f9fdbb1d63bc001b7e5e0",
-    "manifest_commit_sha": "d30e135b996418eb555657f4ed457c0118b38c29",
-    "state_readback_pending": false
+    "saved_at": "2026-12-05T03:31:00+09:00",
+    "manifest_commit_sha": "30b59099d578e1c8c6cc703291c9fdf77a42a3d9"
   }
 }
