@@ -52,21 +52,26 @@
     "past_run_rows_required": 75,
     "past_run_rows_primary_crosschecked": 33,
     "remaining_primary_crosscheck_rows": 42,
-    "runner_group_cells_with_not_checked": 30,
+    "runner_group_cells_with_not_checked": 0,
     "workout_rows": 30,
     "workout_rows_secondary_verified": 30,
     "source_ledger_rows": 30,
     "g_position_runner_reviews": 15,
     "g_traffic_specific_event_rows": 5,
     "race_day_bodyweight_rows": 15,
-    "course_going_runner_cells_verified": 15
+    "course_going_runner_cells_verified": 15,
+    "g_trait_rows": 90,
+    "g_trait_event_rows": 8,
+    "g_trait_not_available_after_search": 82,
+    "target_day_equipment_rows": 15,
+    "target_day_equipment_not_available_after_search": 15
   },
   "child_branches": {
     "branch_01_selection_losers": "WAITING",
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue R001 Stage 01 as the same one-race Replay. Sunday track condition publication availability is resolved (2024-10-27 10:58 JST report before 15:40); 15 course/going cells are now covered. Next close the 15 jockey/equipment cells with runner-specific pre-off evidence or documented searched gaps, and complete the 90 G trait subfields without inferring traits from position. Then conduct full INPUT_GATE check; do not begin A-H until all 105 cells, 75 prior-run ledger rows, 30 workouts, and common race fields are resolved.",
+  "next_action": "Run full R001 Stage 01 gate precheck against the complete 105-cell Coverage v10, 75-row Past Run Ledger, 30-row workout ledger, race-day and training-weight ledgers, source ledger, G trait matrix, jockey/equipment matrix, race identity and pre-off track chronology. Resolve any remaining common race field gaps (sectional/pace source status and publication-time gaps) with explicit NOT_AVAILABLE_AFTER_SEARCH where not available. Only when every required field is a verified value or a searched gap code may INPUT_GATE pass and A-H begin.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
@@ -76,23 +81,27 @@
     "stage": "01_INPUT_COVERAGE",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v9.csv",
-        "blob_sha": "6bfb58f742b43d01973232db6a40d2e52d991329",
-        "commit_sha": "d95184490486652f95ce265aa582b1510b2c4227",
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v10.csv",
+        "blob_sha": "69f60960c571bcbf6994de4a03f6d5045366cb9f",
+        "commit_sha": "6f4633239b7d850c1798ec1a5f646e72150e5869",
         "cells_total": 105,
-        "not_checked_cells": 30,
-        "course_cells_verified": 15
+        "not_checked_cells": 0,
+        "g_cells_updated": 15,
+        "jockey_cells_updated": 15
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Track_Condition_Chronology_v1.md",
-        "blob_sha": "3ddae691a9ba3d6c8b7ed4a1b53b5d2753636547",
-        "commit_sha": "4d42603376a50bd49521f4bed13da4f77616dede"
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_G_TrafficTrait_Matrix_v1.csv",
+        "blob_sha": "72fc7d6b21c3b2f229fd437f9182ce238f3469c6",
+        "rows_total": 90
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Source_Ledger_v3.csv",
-        "blob_sha": "f98252bc57333ed4edaafaec85db584b9f30a90a",
-        "commit_sha": "1bdcb4e3ec2217eb4912edd255ce8d2be20398fb",
-        "rows_total": 30
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Jockey_Equipment_Matrix_v1.csv",
+        "blob_sha": "29b146d5fea3db7b7f2ac61163930e458ccae8ab",
+        "rows_total": 15
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_G_TrafficTrait_Closure_Run6_20261205.md",
+        "blob_sha": "6075931a7fc87e6ff75fa7aef526e05500a1ac5f"
       }
     ],
     "input_gate": "NOT_PASSED",
