@@ -28,6 +28,16 @@
       "blob_sha": "bb092a14998cb92eeea012ec2f6a1ed0ef213017",
       "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION",
       "source_library_file_id": "file_0000000091e08211a7203a70a67339df"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v1.csv",
+      "blob_sha": "efc2706e36cd9ebfcf5c7713aa64069b86b6e15b",
+      "classification": "75_PRE_TARGET_RUN_ROWS_TRANSCRIBED_FROM_ACCEPTED_SNAPSHOT_WITH_PRIMARY_STATUS"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v1.csv",
+      "blob_sha": "",
+      "classification": "105_CELL_EVIDENCE_COVERAGE_MATRIX"
     }
   ],
   "stage_freezes": [],
