@@ -70,11 +70,20 @@
       "cells_total": 105,
       "not_checked_cells": 30,
       "commit_sha": "368925f48c31970344fb98180adc1cadce47b516"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse06_PrimaryCrosscheck_20261205.md",
+      "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION_PENDING_LEDGER_INTEGRATION",
+      "runner": "06",
+      "rows_added": 1,
+      "commit_sha": "fc700640bf73794a741f9fdbb1d63bc001b7e5e0",
+      "source_url": "https://www.jra.go.jp/datafile/seiseki/g1/osaka/result/osaka2024.html",
+      "status": "VERIFIED_PRIMARY"
     }
   ],
   "stage_freezes": [],
   "result_access": "LOCKED",
-  "notes": "R001 #5 North Bridge primary checks added for 2023 Tenno Sho Autumn and 2023 Sankei Sho All Comers. 31/75 prior-run rows primary-verified; 44 remain. INPUT_GATE NOT_PASSED.",
+  "notes": "R001 #6 Sol Oriens 2024 Osaka Cup primary source cross-check saved as accepted post-reset source-check; ledger v2 remains at 31/75 until next versioned ledger integration. INPUT_GATE NOT_PASSED.",
   "canonical_write_readback_verified": true,
   "procedure_blob_sha": "934cae6ee4631b11ae7fdf122254e47bda6eb3f2",
   "templates": [
@@ -107,5 +116,5 @@
     "status": "FOLDER_CREATED_EMPTY_NO_SOURCE_FILES_MOVED",
     "policy": "REPLAY_CONTROL/ARCHIVE_LAYOUT_v1.0.0.md"
   },
-  "last_updated": "2026-12-05T01:24:00+09:00"
+  "last_updated": "2026-12-05T02:30:00+09:00"
 }
