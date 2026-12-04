@@ -22,7 +22,8 @@
     "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Primary_Historical_Form_Crosscheck_v1.md",
     "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Primary_Historical_Form_Crosscheck_Run2_Addendum.md",
     "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse02_PrimaryCrosscheck_20261204.md",
-    "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse04_PrimaryCrosscheck_20261205.md"
+    "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse04_PrimaryCrosscheck_20261205.md",
+    "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse06_PrimaryCrosscheck_20261205.md"
   ],
   "quarantined_inputs": [
     "FreshCollection_v1/v2",
@@ -63,17 +64,18 @@
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
-  "canonical_readback_verified_at": "PENDING_READBACK",
+  "canonical_readback_verified_at": "2026-12-05T02:30:00+09:00",
   "last_checkpoint": {
     "stage": "01_INPUT_COVERAGE",
     "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse06_PrimaryCrosscheck_20261205.md",
-    "artifact_blob_sha": null,
+    "artifact_blob_sha": "52d21c1b7fa601ad2b4d59357b53c9580cac8b91",
     "rows_added_pending_ledger_integration": 1,
     "primary_crosschecked_rows_in_ledger": 31,
     "ledger_integration": "PENDING",
     "input_gate": "NOT_PASSED",
     "saved_at": "2026-12-05T02:30:00+09:00",
     "artifact_commit_sha": "fc700640bf73794a741f9fdbb1d63bc001b7e5e0",
-    "manifest_commit_sha": "c24a95fbf1637ef8cd6d1a5f31756afd7eb95f17"
+    "manifest_commit_sha": "d30e135b996418eb555657f4ed457c0118b38c29",
+    "state_readback_pending": false
   }
 }
