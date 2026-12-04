@@ -49,8 +49,8 @@
     "runners": 15,
     "runner_data_groups_required": 105,
     "past_run_rows_required": 75,
-    "past_run_rows_primary_crosschecked": 29,
-    "remaining_primary_crosscheck_rows": 46,
+    "past_run_rows_primary_crosschecked": 31,
+    "remaining_primary_crosscheck_rows": 44,
     "runner_group_cells_with_not_checked": 30
   },
   "child_branches": {
@@ -58,22 +58,24 @@
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue primary validation of 46 remaining prior-start rows and resolve 30 NOT_CHECKED runner-group cells; then rerun INPUT_GATE.",
+  "next_action": "Continue primary validation of 44 remaining prior-start rows and resolve 30 NOT_CHECKED runner-group cells; then rerun INPUT_GATE.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
-  "canonical_readback_verified_at": "2026-12-05T00:32:24+09:00",
+  "canonical_readback_verified_at": "2026-12-05T01:24:00+09:00",
   "last_checkpoint": {
     "stage": "01_INPUT_COVERAGE",
-    "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse04_PrimaryCrosscheck_20261205.md",
-    "artifact_blob_sha": "d98337ac8e6e87ba7db0a96b13c5c4a801d7e61a",
-    "rows_added": 4,
-    "primary_crosschecked_rows": 29,
-    "remaining_primary_crosscheck_rows": 46,
+    "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse05_PrimaryCrosscheck_20261205.md",
+    "artifact_blob_sha": "f4c21a03f157e9fe97647beb6d072daa8caa054b",
+    "rows_added": 2,
+    "primary_crosscrosschecked_rows": 31,
+    "remaining_primary_crosscheck_rows": 44,
     "input_gate": "NOT_PASSED",
-    "saved_at": "2026-12-05T00:32:24+09:00",
-    "artifact_commit_sha": "fceda3d77be598e326b809b97a622dd3d578c505",
-    "manifest_commit_sha": "8475e989c58d150adebba9f5d0f610e173274c43"
+    "saved_at": "2026-12-05T01:24:00+09:00",
+    "artifact_commit_sha": "4a4d91d95bffa5264ecaab47d1d4f8958457bf91",
+    "ledger_commit_sha": "31f127f4f06d9e35dbb0ebfbcc047c0b9c5a9c11",
+    "coverage_commit_sha": "368925f48c31970344fb98180adc1cadce47b516",
+    "manifest_commit_sha": "a8a5adb8da579b75415d470ed47b98ba1f176dad"
   }
 }
