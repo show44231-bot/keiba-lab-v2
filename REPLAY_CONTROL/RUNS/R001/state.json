@@ -55,7 +55,7 @@
     "runner_group_cells_with_not_checked": 0,
     "workout_rows": 30,
     "workout_rows_secondary_verified": 30,
-    "source_ledger_rows": 30,
+    "source_ledger_rows": 51,
     "g_position_runner_reviews": 15,
     "g_traffic_specific_event_rows": 5,
     "race_day_bodyweight_rows": 15,
@@ -64,14 +64,18 @@
     "g_trait_event_rows": 8,
     "g_trait_not_available_after_search": 82,
     "target_day_equipment_rows": 15,
-    "target_day_equipment_not_available_after_search": 15
+    "target_day_equipment_not_available_after_search": 15,
+    "pace_context_ledger_rows": 75,
+    "distinct_prior_race_events": 47,
+    "race_lap_profiles_found": 21,
+    "race_lap_profiles_not_available_after_search": 26
   },
   "child_branches": {
     "branch_01_selection_losers": "WAITING",
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Run full R001 Stage 01 gate precheck against the complete 105-cell Coverage v10, 75-row Past Run Ledger, 30-row workout ledger, race-day and training-weight ledgers, source ledger, G trait matrix, jockey/equipment matrix, race identity and pre-off track chronology. Resolve any remaining common race field gaps (sectional/pace source status and publication-time gaps) with explicit NOT_AVAILABLE_AFTER_SEARCH where not available. Only when every required field is a verified value or a searched gap code may INPUT_GATE pass and A-H begin.",
+  "next_action": "Continue R001 Stage 01. The 30-row workout ledger was corrected in v3 (v2 preserved as malformed history and excluded from gate). Full 75-row pace context ledger covers 47 past events (21 full lap profiles and 26 searched gaps). Next create the race-common input ledger with pre-off JRA program/draw, course/track chronology, start time, weather forecast, race-day bodyweight and data cutoffs; then perform complete Stage 02 gate precheck. Do not start A-H before the exact procedure criteria are satisfied.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
@@ -81,35 +85,42 @@
     "stage": "01_INPUT_COVERAGE",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v10.csv",
-        "blob_sha": "69f60960c571bcbf6994de4a03f6d5045366cb9f",
-        "commit_sha": "6f4633239b7d850c1798ec1a5f646e72150e5869",
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Workout_Ledger_v3.csv",
+        "blob_sha": "1686641639fd483878c18f5de6b7b6da2ed0da49",
+        "commit_sha": "b12d496a5203638618d7e4717256f087de0240da",
+        "rows_total": 30,
+        "validation": {
+          "rows": 30,
+          "columns": 20,
+          "venue_ok": true,
+          "course_ok": true,
+          "going_ok": true,
+          "workout_type_ok": true,
+          "comment_url_ok": true,
+          "date_gap": true,
+          "status_ok": true
+        }
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v12.csv",
+        "blob_sha": "010c452b0bc3841b039b055123e30fb1b9c6ee79",
+        "commit_sha": "0748989a3f40ff36d2213ae985a4bdb6df20571d",
         "cells_total": 105,
-        "not_checked_cells": 0,
-        "g_cells_updated": 15,
-        "jockey_cells_updated": 15
+        "not_checked_cells": 0
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_G_TrafficTrait_Matrix_v1.csv",
-        "blob_sha": "72fc7d6b21c3b2f229fd437f9182ce238f3469c6",
-        "rows_total": 90
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Pace_Context_Ledger_v1.csv",
+        "blob_sha": "35237f74cc29273ccecd71c85284cc91688483b3",
+        "rows_total": 75,
+        "profile_events": 21
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Jockey_Equipment_Matrix_v1.csv",
-        "blob_sha": "29b146d5fea3db7b7f2ac61163930e458ccae8ab",
-        "rows_total": 15
-      },
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_G_TrafficTrait_Closure_Run6_20261205.md",
-        "blob_sha": "6075931a7fc87e6ff75fa7aef526e05500a1ac5f"
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Source_Ledger_v4.csv",
+        "blob_sha": "f48d83e880e48fb8929b71ea0e9a46e15f7961c6",
+        "rows_total": 51
       }
     ],
     "input_gate": "NOT_PASSED",
-    "saved_at": "2026-12-05",
-    "readback_verified": true,
-    "manifest_blob_sha": "c021f55982d71ba5aeb6a5057e6ceeee5e5f9e74",
-    "coverage_v11_blob_sha": "a94da2113e236f0b3ae63079a2b9cdc72e4d497e",
-    "pace_context_blob_sha": "35237f74cc29273ccecd71c85284cc91688483b3",
-    "source_ledger_v4_blob_sha": "f48d83e880e48fb8929b71ea0e9a46e15f7961c6"
+    "saved_at": "2026-12-05"
   }
 }
