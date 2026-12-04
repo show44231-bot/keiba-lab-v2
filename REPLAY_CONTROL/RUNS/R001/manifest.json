@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "replay_id": "R001",
   "procedure_version": "1.0.0",
-  "state": "A_H_FULL_FIELD_IN_PROGRESS",
+  "state": "A_H_FULL_FIELD_COMPLETE",
   "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
   "input_artifacts": [
     {
@@ -645,5 +645,32 @@
     "status": "FOLDER_CREATED_EMPTY_NO_SOURCE_FILES_MOVED",
     "policy": "REPLAY_CONTROL/ARCHIVE_LAYOUT_v1.0.0.md"
   },
-  "last_updated": "2026-12-05T08:00:00+09:00"
+  "last_updated": "2026-12-05T08:05:00+09:00",
+  "stage_artifacts": [
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/03_AH_FULL_FIELD/R001_AH_FullField_Evaluation_v1.md",
+      "blob_sha": "250612461e92158a6418dfab55d02aeee222d5d3",
+      "classification": "STAGE_03_A_H_FULL_FIELD_EVALUATION_AND_ABILITY_RANKING_FROZEN",
+      "runners": 15,
+      "dimensions_per_runner": 8,
+      "rank_order": [
+        12,
+        7,
+        1,
+        14,
+        6,
+        11,
+        10,
+        9,
+        4,
+        5,
+        3,
+        8,
+        2,
+        13,
+        15
+      ],
+      "commit_sha": "7b5ddf9137ef3cdfa52fe0b5719ba245f3a99ffe"
+    }
+  ]
 }
