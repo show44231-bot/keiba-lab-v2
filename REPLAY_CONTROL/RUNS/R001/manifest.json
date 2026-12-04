@@ -44,7 +44,8 @@
       "blob_sha": "d98337ac8e6e87ba7db0a96b13c5c4a801d7e61a",
       "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION",
       "rows_added": 4,
-      "runner": "04"
+      "runner": "04",
+      "commit_sha": "fceda3d77be598e326b809b97a622dd3d578c505"
     }
   ],
   "stage_freezes": [],
@@ -81,5 +82,6 @@
     "folder_id": "id:6S-r0I8uqdAAAAAAAAAACw",
     "status": "FOLDER_CREATED_EMPTY_NO_SOURCE_FILES_MOVED",
     "policy": "REPLAY_CONTROL/ARCHIVE_LAYOUT_v1.0.0.md"
-  }
+  },
+  "last_updated": "2026-12-05T00:32:24+09:00"
 }
