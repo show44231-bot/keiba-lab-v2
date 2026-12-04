@@ -10,8 +10,8 @@
     "distance_m": 2000,
     "field_size": 15
   },
-  "status": "ALLOCATION_COMPLETE_RESULT_RELEASE_READY",
-  "current_stage": "11_RESULT_RELEASE",
+  "status": "PARENT_COMPLETE_CHILD_BRANCHES_READY",
+  "current_stage": "13_CHILD_BRANCH_01_SELECTION_LOSERS",
   "procedure_version": "1.0.0",
   "procedure_ref": "REPLAY_CONTROL/PROCEDURE_v1.0.0.md",
   "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
@@ -41,10 +41,10 @@
     "ticket_freeze": "PASSED",
     "odds_value": "PASSED_WITH_EV_NOT_RUN",
     "allocation": "PASSED",
-    "result_access": "UNLOCKED_AFTER_FREEZE_AND_ALLOCATION_READBACK",
-    "settlement": "BLOCKED",
-    "hr051_report": "BLOCKED",
-    "child_chasing": "WAITING_FOR_PARENT_COMPLETE"
+    "result_access": "RELEASED",
+    "settlement": "PASSED",
+    "hr051_report": "PASSED",
+    "child_chasing": "UNBLOCKED"
   },
   "input_counts": {
     "runners": 15,
@@ -81,42 +81,48 @@
     "past_run_rows_with_explicit_field_gaps": 9
   },
   "child_branches": {
-    "branch_01_selection_losers": "WAITING",
-    "branch_02_triangle": "WAITING",
-    "branch_03_popularity_longshots": "WAITING"
+    "branch_01_selection_losers": "READY",
+    "branch_02_triangle": "WAITING_FOR_BRANCH_01",
+    "branch_03_popularity_longshots": "WAITING_FOR_BRANCH_02"
   },
-  "next_action": "ForecastFreeze, TicketFreeze, OddsValueReview and Allocation have all been saved and read back. Result release is now authorized. Retrieve the official JRA target-race result and official 馬連/ワイド payout data only now; keep it isolated from the frozen prediction. Settle each of the five frozen ticket rows in order, then calculate total return, P&L, Gross ROI and Net ROI. Do not alter any pre-result artifact.",
-  "parent_complete": false,
+  "next_action": "Parent R001 is complete: result release, five-row settlement, and 13-section HR-051 have been saved and read back. Begin child branch ① selection-loser candidates in 99_CHILD_CHASING only. Keep parent A-H, scenarios, W/S/T, axis, PairMatrix, TicketFreeze, ForecastFreeze, odds review, allocation and settlement immutable. Child ① must replay only candidates that were GENERATED but NOT_SELECTED; do not conflate them with NOT_GENERATED pairs. Use no odds/popularity for ability evidence. After child ① is complete and read back, proceed to child ② triangle pairs, then child ③ popularity-longshot search pool; popularity may define the search pool only and must never create ability evidence. R002 remains locked until all three child branches complete.",
+  "parent_complete": true,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
   "canonical_readback_verified_at": "2026-12-05",
   "last_checkpoint": {
-    "stage": "10_ALLOCATION_COMPLETE / 11_RESULT_RELEASE_READY",
+    "stage": "12_HR051_COMPLETE / 13_CHILD_BRANCH_01_READY",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/09_ODDS_VALUE/R001_OddsValueReview_v1.md",
-        "blob_sha": "a3d079b99c456a012d1e7454ac429fbe2af9e617",
-        "commit_sha": "d48b2e64a668a1aefc073ab1888f7e604c9e8006"
+        "path": "REPLAY_CONTROL/RUNS/R001/11_RESULT/R001_ResultRelease_v1.md",
+        "blob_sha": "e0e1ed95caedc50aa896f68f335f92f2ebfede09",
+        "commit_sha": "3e068e1d33a4bfee0cfb586e90bd8da543fa19ce"
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/10_ALLOCATION/R001_Allocation_v1.csv",
-        "blob_sha": "d173510d9e030b8f64c43ec66a696ca37b4c5a26",
-        "commit_sha": "418153aafca3fad934f1ad11f0bbab9684e3078d"
+        "path": "REPLAY_CONTROL/RUNS/R001/11_RESULT/R001_Settlement_v1.csv",
+        "blob_sha": "1e7d4f96da14a9a68437e94395ff4ce3335da945",
+        "commit_sha": "ff1dc672c50aa6faa8a57faa53b08d460afffe6e"
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/10_ALLOCATION/R001_Allocation_v1.md",
-        "blob_sha": "0e868696d39ce0f58770e1a286b852ae91c93838",
-        "commit_sha": "205321c9a06a022c0e25cd77eb512fce44d8e1f0"
+        "path": "REPLAY_CONTROL/RUNS/R001/11_RESULT/R001_Settlement_v1.md",
+        "blob_sha": "cdea02d9e2e3f840470a0e3f4b426575465d8ffb",
+        "commit_sha": "eb4db6150531af0dad6459b4d845a27c92f75271"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/12_HR051/R001_HR-051_v1.md",
+        "blob_sha": "48d89b929081ef36acaa7e7b02b6074cc965c7d5",
+        "commit_sha": "7ebddf5896a1b686d56525b2f1c2d7aea5a19869"
       }
     ],
-    "ticket_count": 5,
-    "total_budget_yen": 20000,
-    "per_ticket_yen": 4000,
-    "odds_value_status": "VALUE_NOT_COMPARABLE",
-    "ev": "EV_NOT_RUN",
-    "result_access": "UNLOCKED_AFTER_READBACK",
+    "parent_complete": true,
+    "child_branches": {
+      "branch_01_selection_losers": "READY",
+      "branch_02_triangle": "WAITING_FOR_BRANCH_01",
+      "branch_03_popularity_longshots": "WAITING_FOR_BRANCH_02"
+    },
+    "r002_unlocked": false,
     "saved_at": "2026-12-05"
   },
-  "last_updated": "2026-12-05T08:45:00+09:00"
+  "last_updated": "2026-12-05T09:00:00+09:00"
 }
