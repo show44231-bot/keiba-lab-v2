@@ -55,17 +55,18 @@
     "runner_group_cells_with_not_checked": 30,
     "workout_rows": 30,
     "workout_rows_secondary_verified": 30,
-    "source_ledger_rows": 28,
+    "source_ledger_rows": 30,
     "g_position_runner_reviews": 15,
     "g_traffic_specific_event_rows": 5,
-    "race_day_bodyweight_rows": 15
+    "race_day_bodyweight_rows": 15,
+    "course_going_runner_cells_verified": 15
   },
   "child_branches": {
     "branch_01_selection_losers": "WAITING",
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue the same R001 Stage 01. All 15 race-day bodyweights are now recorded from a 2024-10-27 14:34 JST pre-off publication, distinct from 2024-10-23/24 training-time weights. Next finish source-based jockey/equipment/other review, including whether any race-day equipment change can be authenticated before the 15:40 cutoff; keep unsupported or post-result gear facts out. Continue G trait-level closure and settle timestamped Sunday track archive and remaining sectional/pace fields. Preserve the 30 G/equipment cells as NOT_CHECKED until actual evidence/gaps are closed.",
+  "next_action": "Continue R001 Stage 01 as the same one-race Replay. Sunday track condition publication availability is resolved (2024-10-27 10:58 JST report before 15:40); 15 course/going cells are now covered. Next close the 15 jockey/equipment cells with runner-specific pre-off evidence or documented searched gaps, and complete the 90 G trait subfields without inferring traits from position. Then conduct full INPUT_GATE check; do not begin A-H until all 105 cells, 75 prior-run ledger rows, 30 workouts, and common race fields are resolved.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
@@ -75,21 +76,23 @@
     "stage": "01_INPUT_COVERAGE",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v8.csv",
-        "blob_sha": "024e13946aa8eec9972368ba12d6a45d57e290ae",
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v9.csv",
+        "blob_sha": "6bfb58f742b43d01973232db6a40d2e52d991329",
+        "commit_sha": "d95184490486652f95ce265aa582b1510b2c4227",
         "cells_total": 105,
         "not_checked_cells": 30,
-        "weight_cells_verified": 15
+        "course_cells_verified": 15
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_RaceDay_Weight_Ledger_v1.csv",
-        "blob_sha": "de4f6d11e3ee449c3d74f70072513023beaf4aa9",
-        "rows_total": 15
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Track_Condition_Chronology_v1.md",
+        "blob_sha": "3ddae691a9ba3d6c8b7ed4a1b53b5d2753636547",
+        "commit_sha": "4d42603376a50bd49521f4bed13da4f77616dede"
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Source_Ledger_v2.csv",
-        "blob_sha": "ebb310efd49799bc9b4eec253c8c7cc41c85e4e4",
-        "rows_total": 28
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Source_Ledger_v3.csv",
+        "blob_sha": "f98252bc57333ed4edaafaec85db584b9f30a90a",
+        "commit_sha": "1bdcb4e3ec2217eb4912edd255ce8d2be20398fb",
+        "rows_total": 30
       }
     ],
     "input_gate": "NOT_PASSED",
