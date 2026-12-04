@@ -7,23 +7,54 @@
   "input_artifacts": [
     {
       "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Input_Snapshot_v1.md",
-      "origin": "Library /KeibaLab_Replay_Restart_20261204/R001_Clean_Run_v1/R001_Input_Snapshot_v1.md",
-      "classification": "ACCEPTED_POST_RESET_INPUT_BASELINE"
+      "blob_sha": "62936d27f397df75d9c4424b3395f1e5f6f92781",
+      "classification": "ACCEPTED_POST_RESET_INPUT_BASELINE",
+      "source_library_file_id": "file_000000007ac08211a7f79f46d3aa5a7e"
     },
     {
       "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Primary_Historical_Form_Crosscheck_v1.md",
-      "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION"
+      "blob_sha": "7a1a56821def3f64391624b0b5dd452926986d70",
+      "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION",
+      "source_library_file_id": "file_0000000064d88209b50ead38bf94e081"
     },
     {
       "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Primary_Historical_Form_Crosscheck_Run2_Addendum.md",
-      "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION"
+      "blob_sha": "044eaea6351ca6d224b90223f50a21b2a46c702c",
+      "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION",
+      "source_library_file_id": "file_000000006a688211bc0019abad5cd312"
     },
     {
       "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse02_PrimaryCrosscheck_20261204.md",
-      "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION"
+      "blob_sha": "bb092a14998cb92eeea012ec2f6a1ed0ef213017",
+      "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION",
+      "source_library_file_id": "file_0000000091e08211a7203a70a67339df"
     }
   ],
   "stage_freezes": [],
   "result_access": "LOCKED",
-  "notes": "No Fresh v2 forecasts, ticket selections, odds, freezes or settlements are accepted."
+  "notes": "No Fresh v2 forecasts, ticket selections, odds, freezes or settlements are accepted.",
+  "canonical_write_readback_verified": true,
+  "procedure_blob_sha": "934cae6ee4631b11ae7fdf122254e47bda6eb3f2",
+  "templates": [
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/runner_group_coverage_template_v1.csv",
+      "blob_sha": "99b8d3922637cf825317ea4cdc928f3f7e1ccef4",
+      "status": "TEMPLATE_ONLY"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/past_run_ledger_template_v1.csv",
+      "blob_sha": "701e0a0959427429ecdac78df0f2776e4b80cc89",
+      "status": "TEMPLATE_ONLY"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/workout_ledger_template_v1.csv",
+      "blob_sha": "4cc71499985253033623ecb35f0c087d88f138ed",
+      "status": "TEMPLATE_ONLY"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/source_ledger_template_v1.csv",
+      "blob_sha": "ff3fc9b459f5a46840f80a2896a08b5b39f0e681",
+      "status": "TEMPLATE_ONLY"
+    }
+  ]
 }
