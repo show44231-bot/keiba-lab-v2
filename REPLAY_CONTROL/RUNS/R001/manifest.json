@@ -36,7 +36,7 @@
     },
     {
       "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v1.csv",
-      "blob_sha": "",
+      "blob_sha": "ad515a312a85a6408e185d50959fe80969f6acde",
       "classification": "105_CELL_EVIDENCE_COVERAGE_MATRIX"
     }
   ],
