@@ -49,14 +49,15 @@
     "runner_data_groups_required": 105,
     "past_run_rows_required": 75,
     "past_run_rows_primary_crosschecked": 25,
-    "remaining_primary_crosscheck_rows": 50
+    "remaining_primary_crosscheck_rows": 50,
+    "runner_group_cells_with_not_checked": 30
   },
   "child_branches": {
     "branch_01_selection_losers": "WAITING",
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue primary source cross-checks and complete runner-level coverage; no A-H evaluation until input gate passes.",
+  "next_action": "Continue primary validation of 50 remaining prior-start rows and resolve 30 NOT_CHECKED runner-group cells; then rerun INPUT_GATE.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
