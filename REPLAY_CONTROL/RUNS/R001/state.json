@@ -10,8 +10,8 @@
     "distance_m": 2000,
     "field_size": 15
   },
-  "status": "A_H_FULL_FIELD_COMPLETE",
-  "current_stage": "04_SCENARIOS",
+  "status": "WST_COMPLETE",
+  "current_stage": "06_AXIS_FREEZE",
   "procedure_version": "1.0.0",
   "procedure_ref": "REPLAY_CONTROL/PROCEDURE_v1.0.0.md",
   "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
@@ -34,9 +34,9 @@
   "gates": {
     "input_gate": "PASSED",
     "full_field_ah": "PASSED",
-    "scenarios": "UNBLOCKED",
-    "wst": "BLOCKED",
-    "axis": "BLOCKED",
+    "scenarios": "PASSED",
+    "wst": "PASSED",
+    "axis": "UNBLOCKED",
     "pair_matrix": "BLOCKED",
     "ticket_freeze": "BLOCKED",
     "odds_value": "LOCKED_UNTIL_TICKET_FREEZE",
@@ -85,14 +85,14 @@
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Stage 03 A-H full-field evaluation is complete and read back: all 15 runners have A-H evidence, strengths, risks, information sufficiency, G-traffic caveats, disposition, and a frozen ability order. Begin Stage 04 by constructing at least three genuinely distinct race scenarios from the frozen ability order and pre-race evidence only. Each scenario must specify pace/leadership triggers, lineup and position ranges for all 15, traffic density and path choices, win paths, collapse conditions, joint failure risks, confidence, and transition conditions. Do not use popularity, odds, target result, or paddock. Do not change the frozen ability order.",
+  "next_action": "Stage 05 W/S/T is complete and read back: 45 runner-scenario rows, each runner assigned exactly one primary role per scenario (W=WIN, S=SECOND, T=THIRD, OUT scenario-only). Begin Stage 06 AxisDecision before any odds review. Use only frozen A-H ranking, scenario witnesses, W/S/T routes and joint-failure conditions. If no single axis is defensible across the scenario set, record AXIS_NOT_FIXED with reasons. Do not use popularity, odds, target result, paddock, or alter the frozen ability order.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
   "canonical_readback_verified_at": "2026-12-05",
   "last_checkpoint": {
-    "stage": "03_AH_FULL_FIELD_COMPLETE / 04_SCENARIOS_READY",
+    "stage": "05_WST_COMPLETE / 06_AXIS_FREEZE_READY",
     "artifacts": [
       {
         "path": "REPLAY_CONTROL/RUNS/R001/03_AH_FULL_FIELD/R001_AH_FullField_Evaluation_v1.md",
@@ -117,11 +117,26 @@
           13,
           15
         ]
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/04_SCENARIOS/R001_Scenario_Simulation_v1.md",
+        "blob_sha": "b40e51164f9db8e644a84d017a9fb15033a4cfbe",
+        "commit_sha": "c6a5daae33047216ad218b35b701465ca4aaef09",
+        "scenarios": 3,
+        "runner_rows": 45
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/05_WST/R001_WST_Assignment_v1.md",
+        "blob_sha": "87779ea1081fe7085e1202fbe1449e344b9996f3",
+        "commit_sha": "0452c7084b0291d570ff7460e2c059377026db14",
+        "scenario_rows": 45
       }
     ],
     "input_gate": "PASSED",
     "full_field_ah": "PASSED",
+    "scenarios": "PASSED",
+    "wst": "PASSED",
     "saved_at": "2026-12-05"
   },
-  "last_updated": "2026-12-05T08:05:00+09:00"
+  "last_updated": "2026-12-05T08:15:00+09:00"
 }
