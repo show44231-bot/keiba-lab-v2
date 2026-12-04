@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "replay_id": "R001",
   "procedure_version": "1.0.0",
-  "state": "TICKET_AND_FORECAST_FROZEN",
+  "state": "ALLOCATION_COMPLETE_RESULT_RELEASE_READY",
   "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
   "input_artifacts": [
     {
@@ -664,7 +664,7 @@
     "status": "FOLDER_CREATED_EMPTY_NO_SOURCE_FILES_MOVED",
     "policy": "REPLAY_CONTROL/ARCHIVE_LAYOUT_v1.0.0.md"
   },
-  "last_updated": "2026-12-05T08:30:00+09:00",
+  "last_updated": "2026-12-05T08:45:00+09:00",
   "stage_artifacts": [
     {
       "path": "REPLAY_CONTROL/RUNS/R001/03_AH_FULL_FIELD/R001_AH_FullField_Evaluation_v1.md",
@@ -743,6 +743,29 @@
       "blob_sha": "2c4701b9277b2767c6a49f2e9fa6e15b16239ade",
       "classification": "STAGE_08_FORECAST_FREEZE; PRE_RACE_PACKAGE; ODDS_NOT_ACCESSED",
       "commit_sha": "eb8fa1dcc09644da90655a87ba07c2774870c6a9"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/09_ODDS_VALUE/R001_OddsValueReview_v1.md",
+      "blob_sha": "a3d079b99c456a012d1e7454ac429fbe2af9e617",
+      "classification": "STAGE_09_COMPLETE_VALUE_NOT_COMPARABLE_EV_NOT_RUN",
+      "ev": "EV_NOT_RUN",
+      "commit_sha": "d48b2e64a668a1aefc073ab1888f7e604c9e8006"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/10_ALLOCATION/R001_Allocation_v1.csv",
+      "blob_sha": "d173510d9e030b8f64c43ec66a696ca37b4c5a26",
+      "classification": "STAGE_10_EQUAL_ALLOCATION_5_ROWS_20000YEN",
+      "rows": 5,
+      "total_yen": 20000,
+      "per_row_yen": 4000,
+      "commit_sha": "418153aafca3fad934f1ad11f0bbab9684e3078d"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/10_ALLOCATION/R001_Allocation_v1.md",
+      "blob_sha": "0e868696d39ce0f58770e1a286b852ae91c93838",
+      "classification": "STAGE_10_ALLOCATION_VALIDATION",
+      "total_yen": 20000,
+      "commit_sha": "205321c9a06a022c0e25cd77eb512fce44d8e1f0"
     }
   ]
 }
