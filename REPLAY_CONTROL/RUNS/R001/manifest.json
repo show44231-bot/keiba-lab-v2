@@ -108,11 +108,21 @@
       "cells_total": 105,
       "not_checked_cells": 30,
       "commit_sha": "32dc410978732ad87294b0387801cef3f2e05e97"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/CORRECTION_001_LedgerCountAudit_20261205.md",
+      "blob_sha": "2d07a093a2543dc1d75af8d3bf907a2ea4f4a780",
+      "classification": "CORRECTION_LEDGER_V4_PRIMARY_COUNT_AUDIT",
+      "rows_total": 75,
+      "primary_crosschecked_rows": 28,
+      "remaining_primary_crosscheck_rows": 47,
+      "source_ledger_blob_sha": "dc657ca7dcd794526a567c3da76d0abf5c2dd82e",
+      "commit_sha": "d8307f47464bf4b037526bb362d8091cd87eb551"
     }
   ],
   "stage_freezes": [],
   "result_access": "LOCKED",
-  "notes": "Correction: v3 had appended a duplicate Horse06 Osaka Cup row rather than replacing the existing secondary row. v3 is superseded and must not be used. v4 restores exactly 75 unique runner/start rows and changes Horse06 prior-start #2 to VERIFIED_PRIMARY. Primary cross-checked rows 32/75; NOT_CHECKED cells 30/105. INPUT_GATE NOT_PASSED.",
+  "notes": "Correction: v3 had appended a duplicate Horse06 Osaka Cup row rather than replacing the existing secondary row. v3 is superseded and must not be used. v4 restores exactly 75 unique runner/start rows and changes Horse06 prior-start #2 to VERIFIED_PRIMARY. Primary cross-checked rows 32/75; NOT_CHECKED cells 30/105. INPUT_GATE NOT_PASSED. CORRECTION_001: GitHub readback audit of Ledger v4 status column found 28 VERIFIED_PRIMARY / 75, not 32 / 75. Ledger content unchanged; prior count claim superseded. See REPLAY_CONTROL/RUNS/R001/00_INPUT/CORRECTION_001_LedgerCountAudit_20261205.md.",
   "canonical_write_readback_verified": true,
   "procedure_blob_sha": "934cae6ee4631b11ae7fdf122254e47bda6eb3f2",
   "templates": [
