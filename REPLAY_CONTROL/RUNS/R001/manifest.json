@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "replay_id": "R001",
   "procedure_version": "1.0.0",
-  "state": "A_H_FULL_FIELD_COMPLETE",
+  "state": "WST_COMPLETE",
   "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
   "input_artifacts": [
     {
@@ -664,7 +664,7 @@
     "status": "FOLDER_CREATED_EMPTY_NO_SOURCE_FILES_MOVED",
     "policy": "REPLAY_CONTROL/ARCHIVE_LAYOUT_v1.0.0.md"
   },
-  "last_updated": "2026-12-05T08:05:00+09:00",
+  "last_updated": "2026-12-05T08:15:00+09:00",
   "stage_artifacts": [
     {
       "path": "REPLAY_CONTROL/RUNS/R001/03_AH_FULL_FIELD/R001_AH_FullField_Evaluation_v1.md",
@@ -690,6 +690,21 @@
         15
       ],
       "commit_sha": "7b5ddf9137ef3cdfa52fe0b5719ba245f3a99ffe"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/04_SCENARIOS/R001_Scenario_Simulation_v1.md",
+      "blob_sha": "b40e51164f9db8e644a84d017a9fb15033a4cfbe",
+      "classification": "STAGE_04_THREE_DISTINCT_PRE_RACE_SCENARIOS; ALL_15_POSITION_RANGES_PER_SCENARIO",
+      "scenarios": 3,
+      "runner_rows": 45,
+      "commit_sha": "c6a5daae33047216ad218b35b701465ca4aaef09"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/05_WST/R001_WST_Assignment_v1.md",
+      "blob_sha": "87779ea1081fe7085e1202fbe1449e344b9996f3",
+      "classification": "STAGE_05_WST_ASSIGNMENT; 15_RUNNERS_X_3_SCENARIOS",
+      "scenario_rows": 45,
+      "commit_sha": "0452c7084b0291d570ff7460e2c059377026db14"
     }
   ]
 }
