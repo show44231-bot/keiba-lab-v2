@@ -55,7 +55,7 @@
     "runner_group_cells_with_not_checked": 0,
     "workout_rows": 30,
     "workout_rows_secondary_verified": 30,
-    "source_ledger_rows": 51,
+    "source_ledger_rows": 53,
     "g_position_runner_reviews": 15,
     "g_traffic_specific_event_rows": 5,
     "race_day_bodyweight_rows": 15,
@@ -68,14 +68,17 @@
     "pace_context_ledger_rows": 75,
     "distinct_prior_race_events": 47,
     "race_lap_profiles_found": 21,
-    "race_lap_profiles_not_available_after_search": 26
+    "race_lap_profiles_not_available_after_search": 26,
+    "race_common_fields": 20,
+    "race_common_fields_verified_or_gap_coded": 20,
+    "race_common_search_gaps": 2
   },
   "child_branches": {
     "branch_01_selection_losers": "WAITING",
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue R001 Stage 01. The 30-row workout ledger was corrected in v3 (v2 preserved as malformed history and excluded from gate). Full 75-row pace context ledger covers 47 past events (21 full lap profiles and 26 searched gaps). Next create the race-common input ledger with pre-off JRA program/draw, course/track chronology, start time, weather forecast, race-day bodyweight and data cutoffs; then perform complete Stage 02 gate precheck. Do not start A-H before the exact procedure criteria are satisfied.",
+  "next_action": "Run the exact Stage 02 gate precheck for R001 using the common-input ledger, Coverage v12, Past Run Ledger v5, corrected Workout Ledger v3, RaceDay Weight Ledger, Source Ledger v5, G trait matrix and jockey/equipment matrix. Confirm all 15 horses × 7 groups, 75 past-run rows, 30 workout rows, race-common fields, source timestamps and specific gaps. If every condition in PROCEDURE_v1.0.0 §Stage 02 passes, record INPUT_GATE PASS and proceed directly to A-H for all 15 runners. Do not split this Replay into another race or change the process.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
@@ -85,39 +88,28 @@
     "stage": "01_INPUT_COVERAGE",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Workout_Ledger_v3.csv",
-        "blob_sha": "1686641639fd483878c18f5de6b7b6da2ed0da49",
-        "commit_sha": "b12d496a5203638618d7e4717256f087de0240da",
-        "rows_total": 30,
-        "validation": {
-          "rows": 30,
-          "columns": 20,
-          "venue_ok": true,
-          "course_ok": true,
-          "going_ok": true,
-          "workout_type_ok": true,
-          "comment_url_ok": true,
-          "date_gap": true,
-          "status_ok": true
-        }
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Race_Common_Input_Ledger_v1.csv",
+        "blob_sha": "376d04b8173a295ce0d8d22bf04f218b52e7e48d",
+        "commit_sha": "face60ff352bd37de5d743c2b1257883388092a5",
+        "rows_total": 20,
+        "search_gaps": 2
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Source_Ledger_v5.csv",
+        "blob_sha": "ac63b60d8fb297793a93bbb4d857c170464ee494",
+        "commit_sha": "f17075649649b88cac64c6b53ca0623e29d29de2",
+        "rows_total": 53
       },
       {
         "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v12.csv",
         "blob_sha": "010c452b0bc3841b039b055123e30fb1b9c6ee79",
-        "commit_sha": "0748989a3f40ff36d2213ae985a4bdb6df20571d",
-        "cells_total": 105,
-        "not_checked_cells": 0
+        "rows_total": 105,
+        "not_checked_cells": 104
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Pace_Context_Ledger_v1.csv",
-        "blob_sha": "35237f74cc29273ccecd71c85284cc91688483b3",
-        "rows_total": 75,
-        "profile_events": 21
-      },
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Source_Ledger_v4.csv",
-        "blob_sha": "f48d83e880e48fb8929b71ea0e9a46e15f7961c6",
-        "rows_total": 51
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Workout_Ledger_v3.csv",
+        "blob_sha": "1686641639fd483878c18f5de6b7b6da2ed0da49",
+        "rows_total": 30
       }
     ],
     "input_gate": "NOT_PASSED",
