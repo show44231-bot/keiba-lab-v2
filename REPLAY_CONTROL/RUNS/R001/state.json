@@ -71,14 +71,15 @@
     "race_lap_profiles_not_available_after_search": 26,
     "race_common_fields": 20,
     "race_common_fields_verified_or_gap_coded": 20,
-    "race_common_search_gaps": 2
+    "race_common_search_gaps": 2,
+    "g_trait_rows_with_search_scope": 90
   },
   "child_branches": {
     "branch_01_selection_losers": "WAITING",
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Run the exact Stage 02 gate precheck for R001 using the common-input ledger, Coverage v12, Past Run Ledger v5, corrected Workout Ledger v3, RaceDay Weight Ledger, Source Ledger v5, G trait matrix and jockey/equipment matrix. Confirm all 15 horses × 7 groups, 75 past-run rows, 30 workout rows, race-common fields, source timestamps and specific gaps. If every condition in PROCEDURE_v1.0.0 §Stage 02 passes, record INPUT_GATE PASS and proceed directly to A-H for all 15 runners. Do not split this Replay into another race or change the process.",
+  "next_action": "Execute full Stage 02 gate precheck against the corrected Source Ledger v6, G Matrix v2, Coverage v13, Race Common Input Ledger v2, Past Run Ledger v5, Workout Ledger v3 and all other input ledgers. Check the source ledger class/status columns, every field-level gap, source/time attribution and all 15×7 coverage cells. If all exact Stage 02 conditions are satisfied, record INPUT_GATE PASS and proceed to A-H for all 15.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
@@ -88,28 +89,28 @@
     "stage": "01_INPUT_COVERAGE",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Race_Common_Input_Ledger_v1.csv",
-        "blob_sha": "376d04b8173a295ce0d8d22bf04f218b52e7e48d",
-        "commit_sha": "face60ff352bd37de5d743c2b1257883388092a5",
-        "rows_total": 20,
-        "search_gaps": 2
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Source_Ledger_v6.csv",
+        "blob_sha": "99cf9e86b0277c553514218500a27e4e3975a4a5",
+        "rows_total": 53,
+        "source_class_valid": true,
+        "status_valid": true
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Source_Ledger_v5.csv",
-        "blob_sha": "ac63b60d8fb297793a93bbb4d857c170464ee494",
-        "commit_sha": "f17075649649b88cac64c6b53ca0623e29d29de2",
-        "rows_total": 53
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_G_TrafficTrait_Matrix_v2.csv",
+        "blob_sha": "191f370dd73c9e8a7efd986d3dfdeaaa7586ba6a",
+        "rows_total": 90,
+        "blank_search_scope": 0
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v12.csv",
-        "blob_sha": "010c452b0bc3841b039b055123e30fb1b9c6ee79",
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v13.csv",
+        "blob_sha": "ecdbd2481e6c81fa2adea8a2e9e3b0d004aca750",
         "rows_total": 105,
-        "not_checked_cells": 104
+        "not_checked_cells": 0
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Workout_Ledger_v3.csv",
-        "blob_sha": "1686641639fd483878c18f5de6b7b6da2ed0da49",
-        "rows_total": 30
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Race_Common_Input_Ledger_v2.csv",
+        "blob_sha": "4a23d78f191bb49fc6ecce7ff9dbc2120fdb3299",
+        "rows_total": 20
       }
     ],
     "input_gate": "NOT_PASSED",
