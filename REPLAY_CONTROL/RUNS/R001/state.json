@@ -54,39 +54,51 @@
     "remaining_primary_crosscheck_rows": 42,
     "runner_group_cells_with_not_checked": 30,
     "workout_rows": 30,
-    "workout_rows_secondary_verified": 30
+    "workout_rows_secondary_verified": 30,
+    "source_ledger_rows": 27,
+    "g_position_runner_reviews": 15,
+    "g_traffic_specific_event_rows": 5
   },
   "child_branches": {
     "branch_01_selection_losers": "WAITING",
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue the same R001 race-level Replay. Stage 01 now has a 30-row workout ledger (15 runners × one-week/final) sourced as secondary with unknown original publication timestamp and exact dates. Next resolve all 15 runner-specific G/traffic-response cells and 15 jockey/equipment cells using attributable evidence or documented NOT_AVAILABLE_AFTER_SEARCH; also settle remaining race-day inputs (bodyweight/gear/sectional context and timestamped track archive). Preserve 75 prior-run rows as individually classified PRIMARY/SECONDARY; primary coverage is not a mandatory 75/75 gate condition. Do not begin A-H until every required Stage 01 field is resolved.",
+  "next_action": "Continue R001 Stage 01 without changing the race-level unit or procedure. G now has all 15 runner-specific reviews and 5 documented event-level traffic reports, but the six generalized traffic traits remain explicitly unresolved; do not upgrade the cells yet. Research and close the 15 jockey/equipment/other cells using pre-off sources, separately document any target-race gear field that cannot be authenticated, and finish remaining pre-off inputs including race-day bodyweight/sectional context and timestamped track archive. Keep INPUT_GATE NOT_PASSED until all 105 cells and the 75-row ledger/workout records satisfy the procedure.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
-  "canonical_readback_verified_at": "2026-12-05T08:xx:xx+09:00",
+  "canonical_readback_verified_at": "2026-12-05",
   "last_checkpoint": {
     "stage": "01_INPUT_COVERAGE",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v6.csv",
-        "blob_sha": "f49428dc386fe4867ad443c0bcae149678cc905c",
-        "commit_sha": "bffc4a962b7b374eaa27c7f2821012d7f0327d57",
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v7.csv",
+        "blob_sha": "9f9173799b6213822ca71d31d3b9050ee1e105c7",
+        "commit_sha": "f1f5048d6a3c2f4ab41bcaf85f38cac1841e2dbe",
         "cells_total": 105,
         "not_checked_cells": 30,
-        "workout_cells_linked": 15
+        "g_cells_researched": 15
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_G_Traffic_Position_Evidence_Run5_20261205.md",
+        "blob_sha": "ba5d26b1065a0af67cf57ef642ede5792359df86",
+        "commit_sha": "8d900f63318d302e874ef464ca460677e01e9bc9"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Source_Ledger_v1.csv",
+        "blob_sha": "14ae58ffa8c3a22e1f9c74091eafdddc2b7c89ad",
+        "commit_sha": "4b2520ede1d538fc2381e79ec506ff3136f406f9",
+        "rows_total": 27
       },
       {
         "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Workout_Ledger_v2.csv",
         "blob_sha": "2ccad0c00c059b7ed2ad3eeded712c2aa8c5ee32",
-        "commit_sha": "aa4460278196b7f2055f16c1d51919e8f4574208",
-        "rows_total": 30,
-        "status": "VERIFIED_SECONDARY"
+        "rows_total": 30
       }
     ],
     "input_gate": "NOT_PASSED",
-    "saved_at": "2026-12-05T08:xx:xx+09:00"
+    "saved_at": "2026-12-05"
   }
 }
