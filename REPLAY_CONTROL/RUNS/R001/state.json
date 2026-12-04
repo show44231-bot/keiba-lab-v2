@@ -10,8 +10,8 @@
     "distance_m": 2000,
     "field_size": 15
   },
-  "status": "WST_COMPLETE",
-  "current_stage": "06_AXIS_FREEZE",
+  "status": "AXIS_FIXED",
+  "current_stage": "07_PAIR_MATRIX",
   "procedure_version": "1.0.0",
   "procedure_ref": "REPLAY_CONTROL/PROCEDURE_v1.0.0.md",
   "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
@@ -36,8 +36,8 @@
     "full_field_ah": "PASSED",
     "scenarios": "PASSED",
     "wst": "PASSED",
-    "axis": "UNBLOCKED",
-    "pair_matrix": "BLOCKED",
+    "axis": "PASSED",
+    "pair_matrix": "UNBLOCKED",
     "ticket_freeze": "BLOCKED",
     "odds_value": "LOCKED_UNTIL_TICKET_FREEZE",
     "allocation": "LOCKED_UNTIL_ODDS_REVIEW",
@@ -85,58 +85,29 @@
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Stage 05 W/S/T is complete and read back: 45 runner-scenario rows, each runner assigned exactly one primary role per scenario (W=WIN, S=SECOND, T=THIRD, OUT scenario-only). Begin Stage 06 AxisDecision before any odds review. Use only frozen A-H ranking, scenario witnesses, W/S/T routes and joint-failure conditions. If no single axis is defensible across the scenario set, record AXIS_NOT_FIXED with reasons. Do not use popularity, odds, target result, paddock, or alter the frozen ability order.",
+  "next_action": "Stage 06 AxisDecision is complete and read back: AXIS_R001_01 = #1 ベラジオオペラ, selected from cross-scenario W/S consistency and demonstrated 2000m G1 ability, not from odds or popularity. Begin Stage 07 by generating all 105 unique unordered horse pairs twice (馬連 and ワイド) = 210 rows. Keep candidate generation, ticket-type eligibility, and final selection as separate fields. For every row preserve scenario-specific W/S/T witness, complementarity, joint-failure risks, generated/not-generated status, and selection reason. Do not use odds, popularity or result. Do not alter the frozen axis or ability ranking.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
   "canonical_readback_verified_at": "2026-12-05",
   "last_checkpoint": {
-    "stage": "05_WST_COMPLETE / 06_AXIS_FREEZE_READY",
+    "stage": "06_AXIS_FIXED / 07_PAIR_MATRIX_READY",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/03_AH_FULL_FIELD/R001_AH_FullField_Evaluation_v1.md",
-        "blob_sha": "250612461e92158a6418dfab55d02aeee222d5d3",
-        "commit_sha": "7b5ddf9137ef3cdfa52fe0b5719ba245f3a99ffe",
-        "runners": 15,
-        "dimensions_per_runner": 8,
-        "rank_order": [
-          12,
-          7,
-          1,
-          14,
-          6,
-          11,
-          10,
-          9,
-          4,
-          5,
-          3,
-          8,
-          2,
-          13,
-          15
-        ]
-      },
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/04_SCENARIOS/R001_Scenario_Simulation_v1.md",
-        "blob_sha": "b40e51164f9db8e644a84d017a9fb15033a4cfbe",
-        "commit_sha": "c6a5daae33047216ad218b35b701465ca4aaef09",
-        "scenarios": 3,
-        "runner_rows": 45
-      },
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/05_WST/R001_WST_Assignment_v1.md",
-        "blob_sha": "87779ea1081fe7085e1202fbe1449e344b9996f3",
-        "commit_sha": "0452c7084b0291d570ff7460e2c059377026db14",
-        "scenario_rows": 45
+        "path": "REPLAY_CONTROL/RUNS/R001/06_AXIS/R001_AxisDecision_v1.md",
+        "blob_sha": "16dcc1de31c8f927b91c3a56d516381e8aeac5b6",
+        "commit_sha": "1f60bf85f2fa3e0864bb546c8a8edfdfc643baad",
+        "axis_id": "AXIS_R001_01",
+        "horse_no": 1
       }
     ],
     "input_gate": "PASSED",
     "full_field_ah": "PASSED",
     "scenarios": "PASSED",
     "wst": "PASSED",
+    "axis": "PASSED",
     "saved_at": "2026-12-05"
   },
-  "last_updated": "2026-12-05T08:15:00+09:00"
+  "last_updated": "2026-12-05T08:20:00+09:00"
 }
