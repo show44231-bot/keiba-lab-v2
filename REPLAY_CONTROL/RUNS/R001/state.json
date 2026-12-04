@@ -52,34 +52,36 @@
     "past_run_rows_required": 75,
     "past_run_rows_primary_crosschecked": 33,
     "remaining_primary_crosscheck_rows": 42,
-    "runner_group_cells_with_not_checked": 0
+    "runner_group_cells_with_not_checked": 30
   },
   "child_branches": {
     "branch_01_selection_losers": "WAITING",
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue Stage 01 completion across all accepted input groups and resolve remaining source gaps/statuses; then run INPUT_GATE against the complete 105-cell matrix and 75-row ledger. Do not begin A-H until gate passes.",
+  "next_action": "Continue the same R001 race-level Replay. Complete genuine Stage 01 evidence collection across all 7 runner data groups, including primary crosschecks for the 42 remaining secondary historical rows, full 30-cell G and jockey/equipment investigation, and 30 one-week/final workout entries. Do not use Coverage v5 to pass INPUT_GATE. Do not begin A-H until the 105-cell matrix and 75-row ledger and all input requirements are genuinely closed.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
-  "canonical_readback_verified_at": "2026-12-05T02:30:00+09:00",
+  "canonical_readback_verified_at": "2026-12-05T08:xx:xx+09:00",
   "last_checkpoint": {
     "stage": "01_INPUT_COVERAGE",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v5.csv",
-        "commit_sha": "8704059ef8819f1dd4e13ce3c48ac6de8672450f",
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v4.csv",
+        "blob_sha": "40344aa824f08109470f8906b1da32a704ded1a4",
         "cells_total": 105,
-        "not_checked_cells": 0
+        "not_checked_cells": 30,
+        "authority": "CURRENT_VALID_COVERAGE"
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_G_TrafficAndPosition_Evidence_Run4_Addendum_20261205.md",
-        "commit_sha": "3a31f7389ffe84e0abb2c94f7e6394a19d6712e8"
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/CORRECTION_002_CoverageV5_StatusRollback_20261205.md",
+        "blob_sha": "de61f501cf3485fc2c5ba27e4302cb76c6882762",
+        "commit_sha": "57c79a9f3a63b8c5611fa748749cac095d56735c"
       }
     ],
     "input_gate": "NOT_PASSED",
-    "saved_at": "2026-12-05T08:00:00+09:00"
+    "saved_at": "2026-12-05T08:xx:xx+09:00"
   }
 }
