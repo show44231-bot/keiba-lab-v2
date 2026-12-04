@@ -105,6 +105,11 @@
       }
     ],
     "input_gate": "NOT_PASSED",
-    "saved_at": "2026-12-05"
+    "saved_at": "2026-12-05",
+    "readback_verified": true,
+    "manifest_blob_sha": "c021f55982d71ba5aeb6a5057e6ceeee5e5f9e74",
+    "coverage_v11_blob_sha": "a94da2113e236f0b3ae63079a2b9cdc72e4d497e",
+    "pace_context_blob_sha": "35237f74cc29273ccecd71c85284cc91688483b3",
+    "source_ledger_v4_blob_sha": "f48d83e880e48fb8929b71ea0e9a46e15f7961c6"
   }
 }
