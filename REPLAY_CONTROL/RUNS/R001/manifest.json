@@ -594,6 +594,25 @@
       "decision": "PASS",
       "procedure_version": "1.0.0",
       "commit_sha": "da479ed2dc8de981885d50630634cc5f86bb1b8f"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/03_AH_FULL_FIELD/R001_AH_FullField_Evaluation_v1.md",
+      "blob_sha": "250612461e92158a6418dfab55d02aeee222d5d3",
+      "classification": "CANONICAL_FROZEN_A_H_FULL_FIELD; ONLY_AUTHORITY_FOR_STAGE_04",
+      "runners": 15,
+      "dimensions_per_runner": 8,
+      "commit_sha": "7b5ddf9137ef3cdfa52fe0b5719ba245f3a99ffe"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/03_AH_FULL_FIELD/R001_FullField_AH_Evaluation_v1.md",
+      "blob_sha": "f598862a31c767e25c5ad9d53aeab962ab1b2255",
+      "classification": "UNACCEPTED_NON_CANONICAL_DUPLICATE_DO_NOT_USE; NOT_FROZEN"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/03_AH_FULL_FIELD/CORRECTION_001_NonCanonical_Duplicate_AH_Draft.md",
+      "blob_sha": "pending",
+      "classification": "CORRECTION_NOTE_DISCLAIMS_NONCANONICAL_AH_DUPLICATE",
+      "commit_sha": "10fc866848662db15eaf0166fdbbe38ca277e336"
     }
   ],
   "stage_freezes": [
