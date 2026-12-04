@@ -10,8 +10,8 @@
     "distance_m": 2000,
     "field_size": 15
   },
-  "status": "RESTARTED_FROM_ZERO / INPUT_RECOLLECTION_IN_PROGRESS",
-  "current_stage": "01_INPUT_COVERAGE",
+  "status": "A_H_FULL_FIELD_IN_PROGRESS",
+  "current_stage": "03_AH_FULL_FIELD",
   "procedure_version": "1.0.0",
   "procedure_ref": "REPLAY_CONTROL/PROCEDURE_v1.0.0.md",
   "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
@@ -32,8 +32,8 @@
     "Fresh v2 artifacts are not imported into the canonical GitHub run."
   ],
   "gates": {
-    "input_gate": "NOT_PASSED",
-    "full_field_ah": "BLOCKED",
+    "input_gate": "PASSED",
+    "full_field_ah": "IN_PROGRESS",
     "scenarios": "BLOCKED",
     "wst": "BLOCKED",
     "axis": "BLOCKED",
@@ -76,35 +76,44 @@
     "race_lap_profiles_primary": 2,
     "race_lap_profiles_secondary": 19,
     "g_trait_primary_event_rows": 4,
-    "g_trait_secondary_event_rows": 4
+    "g_trait_secondary_event_rows": 4,
+    "past_run_rows_no_missing_fields": 66,
+    "past_run_rows_with_explicit_field_gaps": 9
   },
   "child_branches": {
     "branch_01_selection_losers": "WAITING",
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Execute the full Stage 02 INPUT_GATE precheck using Coverage v16, Past Run Ledger v5, Workout Ledger v3, RaceDay Weight Ledger v1, Source Ledger v7, G Traffic Trait Matrix v3, Jockey/Equipment Matrix v1, Pace Context Ledger v3, and Race Common Input Ledger v5. Re-read every referenced GitHub artifact and verify all 15×7 cells, 75 individual prior starts, 30 workouts, 90 G trait rows (4 primary, 4 secondary, 82 researched gaps), 15 jockey/equipment rows, 75 pace-context rows, 20 common fields, source/time attribution, row widths, and explicit researched gaps. Do not treat missing values as facts. If and only if every exact Stage 02 condition passes, record INPUT_GATE PASS and proceed directly to A-H for all 15 runners.",
+  "next_action": "Stage 03 is authorized. Complete A-H evaluation for all 15 runners at identical depth using only pre-race inputs: independent ability/class, 5-run performance, workouts, weight/body/rotation, course/distance/going, running style/pace/position/traffic, jockey/equipment. For every horse record strengths, risks, missing evidence and G-traffic caveats. Do not use popularity or odds anywhere in ability scoring or ranking; do not use paddock; do not eliminate on workout C/D/E or Top8. Freeze the full-field ability ranking only after all 15 are evaluated. Scenarios remain blocked until then.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
   "canonical_readback_verified_at": "2026-12-05",
   "last_checkpoint": {
-    "stage": "01_INPUT_COVERAGE",
+    "stage": "02_INPUT_GATE_PASSED / 03_AH_FULL_FIELD_STARTED",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v16.csv",
-        "blob_sha": "b30ae1b4d3636a3b31c3f826b016e98872f12adc",
-        "rows_total": 105,
-        "not_checked_cells": 0,
-        "commit_sha": "4cd9304f7423e58e944ae38ea179d24ac68f0dd0"
+        "path": "REPLAY_CONTROL/RUNS/R001/02_INPUT_GATE/R001_INPUT_GATE_Precheck_v1.md",
+        "blob_sha": "0ed209fb578df27d47980e378fc2ff2478315827",
+        "decision": "PASS",
+        "commit_sha": "da479ed2dc8de981885d50630634cc5f86bb1b8f"
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v5.csv",
-        "blob_sha": "6de90ff70735122d47b01ed88cb9f31c6ed3b288",
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v19.csv",
+        "blob_sha": "b6b04cab7b89847f13ef8fefe1dcd5e011927b43",
+        "rows_total": 105,
+        "not_checked_cells": 0,
+        "commit_sha": "2d12b2e33bd760ebdbb0181491d790dcf965e2cd"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v8.csv",
+        "blob_sha": "0e87ffd44f27850b7c857867270b6fd9e058f3d9",
         "rows_total": 75,
-        "unique_runner_start_rows": 75,
-        "commit_sha": "63fea1d78c0bace560c6d0381297873eb4d39add"
+        "primary_rows": 33,
+        "secondary_rows": 42,
+        "commit_sha": "872fb86a240f184f3f1bc48c86de9b0cd7ffc334"
       },
       {
         "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Workout_Ledger_v3.csv",
@@ -125,13 +134,13 @@
         "commit_sha": "89610ceecbad31e72bfac087216484c44fb81919"
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_G_TrafficTrait_Matrix_v3.csv",
-        "blob_sha": "edac3b128bf4892e49627269ea8b8bee3fb245ef",
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_G_TrafficTrait_Matrix_v4.csv",
+        "blob_sha": "ad875b9fbac608da3d692436c4850cab0e721d9d",
         "rows_total": 90,
         "primary_event_facts": 4,
         "secondary_event_facts": 4,
-        "not_available_after_search": 82,
-        "commit_sha": "cca449d41bd25579c4fd13310f146ff801f728e9"
+        "gaps": 82,
+        "commit_sha": "43d76c9292b1b2117fe097b7caca6934d84b42c8"
       },
       {
         "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Jockey_Equipment_Matrix_v1.csv",
@@ -144,22 +153,21 @@
         "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Pace_Context_Ledger_v3.csv",
         "blob_sha": "319b1446df75d601afe75e8ee9139adedd05cca9",
         "rows_total": 75,
-        "event_profiles": 47,
+        "events": 47,
         "primary_events": 2,
         "secondary_events": 19,
         "gap_events": 26,
         "commit_sha": "95182f45e87c303206fd35e59309fd70a3e2a827"
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Race_Common_Input_Ledger_v5.csv",
-        "blob_sha": "c7e41387b6310cf28b3297982ead9ce421c0792a",
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Race_Common_Input_Ledger_v7.csv",
+        "blob_sha": "cd8b8e1b5b45910a864c62918e7d64466594e6d0",
         "rows_total": 20,
-        "columns": 13,
-        "commit_sha": "0a77c4df69432366495b511e3d988710cbef8746"
+        "commit_sha": "6fe1ad98a76ef0fc38541eaabd92354aa727e191"
       }
     ],
-    "input_gate": "NOT_PASSED",
+    "input_gate": "PASSED",
     "saved_at": "2026-12-05"
   },
-  "last_updated": "2026-12-05T07:58:00+09:00"
+  "last_updated": "2026-12-05T08:00:00+09:00"
 }
