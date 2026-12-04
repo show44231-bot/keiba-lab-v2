@@ -94,11 +94,25 @@
       "cells_total": 105,
       "not_checked_cells": 30,
       "commit_sha": "62a1c952f2a088e85ad38c4d80a969fb32851f01"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v4.csv",
+      "classification": "CORRECTION_LEDGER_V4_REPLACES_HORSE06_OSAKA_SECONDARY_ROW_WITH_PRIMARY_VERIFICATION; V3_SUPERSEDED",
+      "rows_total": 75,
+      "primary_crosschecked_rows": 32,
+      "commit_sha": "8b4b8c1efde6165e17c0d93eefc52c46f5764152"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v4.csv",
+      "classification": "COVERAGE_V4_ALIGNED_TO_CORRECTED_LEDGER_V4",
+      "cells_total": 105,
+      "not_checked_cells": 30,
+      "commit_sha": "32dc410978732ad87294b0387801cef3f2e05e97"
     }
   ],
   "stage_freezes": [],
   "result_access": "LOCKED",
-  "notes": "R001 #6 Osaka Cup primary cross-check integrated as a new ledger and coverage version. Primary cross-checked rows 32/75; NOT_CHECKED runner-group cells remain 30/105. INPUT_GATE NOT_PASSED.",
+  "notes": "Correction: v3 had appended a duplicate Horse06 Osaka Cup row rather than replacing the existing secondary row. v3 is superseded and must not be used. v4 restores exactly 75 unique runner/start rows and changes Horse06 prior-start #2 to VERIFIED_PRIMARY. Primary cross-checked rows 32/75; NOT_CHECKED cells 30/105. INPUT_GATE NOT_PASSED.",
   "canonical_write_readback_verified": true,
   "procedure_blob_sha": "934cae6ee4631b11ae7fdf122254e47bda6eb3f2",
   "templates": [
@@ -131,5 +145,5 @@
     "status": "FOLDER_CREATED_EMPTY_NO_SOURCE_FILES_MOVED",
     "policy": "REPLAY_CONTROL/ARCHIVE_LAYOUT_v1.0.0.md"
   },
-  "last_updated": "2026-12-05T03:31:00+09:00"
+  "last_updated": "2026-12-05T03:31:30+09:00"
 }
