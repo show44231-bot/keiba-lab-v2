@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "replay_id": "R001",
+  "procedure_version": "1.0.0",
+  "state": "INPUT_RECOLLECTION_IN_PROGRESS",
+  "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
+  "input_artifacts": [
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Input_Snapshot_v1.md",
+      "origin": "Library /KeibaLab_Replay_Restart_20261204/R001_Clean_Run_v1/R001_Input_Snapshot_v1.md",
+      "classification": "ACCEPTED_POST_RESET_INPUT_BASELINE"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Primary_Historical_Form_Crosscheck_v1.md",
+      "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Primary_Historical_Form_Crosscheck_Run2_Addendum.md",
+      "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse02_PrimaryCrosscheck_20261204.md",
+      "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION"
+    }
+  ],
+  "stage_freezes": [],
+  "result_access": "LOCKED",
+  "notes": "No Fresh v2 forecasts, ticket selections, odds, freezes or settlements are accepted."
+}
