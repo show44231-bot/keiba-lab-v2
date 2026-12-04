@@ -394,3 +394,15 @@ The ordinal ability ranking weighs demonstrated class, quality and recency of th
 - G single-event observations are not generalized into stable traits.
 - Workout grades are not used as elimination filters.
 - **A-H FULL FIELD = COMPLETE.** Stage 04 scenarios may now begin.
+
+## Evidence index and source boundaries
+
+- Runner history and individual prior-run rows: `00_INPUT/R001_Past_Run_Ledger_v8.csv` (75 rows; 33 PRIMARY / 42 SECONDARY; 66 no-missing-field states and 9 explicit overseas-field gaps).
+- Workout evidence: `00_INPUT/R001_Workout_Ledger_v3.csv` (30 secondary records; exact workout dates and original publication timestamp are not authenticated; no video inspection claimed).
+- Race-day bodyweight and carried weight: `00_INPUT/R001_RaceDay_Weight_Ledger_v1.csv` (15 runners; pre-off publication at 14:34 JST).
+- One-week trainer/jockey comments: Source Ledger S016. The S016 runner-count annotation is corrected by `CORRECTION_008_SourceLedgerS016_HorseCount_20261205.md`; the article covers all 15 runners. Publication date 2024-10-21; time not displayed.
+- Pre-off post-race comments: Source Ledger S017-S022 and the accepted Input Snapshot section 4.2. Reported comments are not treated as objective performance metrics.
+- Traffic/pack evidence: `00_INPUT/R001_G_TrafficTrait_Matrix_v4.csv` and Source Ledger S017-S019. Single-event observations remain event-specific.
+- Jockey/equipment: `00_INPUT/R001_Jockey_Equipment_Matrix_v1.csv`; target-day equipment remains unavailable after search for all 15.
+- Race/course/going: Race Common Input Ledger v7, fields C005 and C009-C015; JRA static geometry Source S012; race-day going and cushion/moisture sources S029/S006. JRA course page: https://jra.jp/facilities/race/tokyo/course/index.html
+- No source published after 2024-10-27 15:40 JST is used as pre-race evidence. No target-race result, popularity, odds, or paddock data is used.
