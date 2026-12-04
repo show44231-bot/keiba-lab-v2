@@ -46,11 +46,35 @@
       "rows_added": 4,
       "runner": "04",
       "commit_sha": "fceda3d77be598e326b809b97a622dd3d578c505"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse05_PrimaryCrosscheck_20261205.md",
+      "blob_sha": "f4c21a03f157e9fe97647beb6d072daa8caa054b",
+      "classification": "ACCEPTED_POST_RESET_SOURCE_VALIDATION",
+      "rows_added": 2,
+      "runner": "05",
+      "commit_sha": "4a4d91d95bffa5264ecaab47d1d4f8958457bf91"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v2.csv",
+      "blob_sha": "b0a778c4510b7219fb416cc6609a3df72f40b78d",
+      "classification": "PAST_RUN_LEDGER_V2_WITH_HORSE05_PRIMARY_STATUS",
+      "rows_total": 75,
+      "primary_crosschecked_rows": 31,
+      "commit_sha": "31f127f4f06d9e35dbb0ebfbcc047c0b9c5a9c11"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v2.csv",
+      "blob_sha": "8d83f7496ed2751f538895ca3c9fb0b313f78ec6",
+      "classification": "RUNNER_GROUP_COVERAGE_V2",
+      "cells_total": 105,
+      "not_checked_cells": 30,
+      "commit_sha": "368925f48c31970344fb98180adc1cadce47b516"
     }
   ],
   "stage_freezes": [],
   "result_access": "LOCKED",
-  "notes": "No Fresh v2 forecasts, ticket selections, odds, freezes or settlements are accepted. R001 #4 primary historical-form cross-check added 2026-12-05; 29/75 prior-run rows primary-verified; INPUT_GATE remains NOT_PASSED.",
+  "notes": "R001 #5 North Bridge primary checks added for 2023 Tenno Sho Autumn and 2023 Sankei Sho All Comers. 31/75 prior-run rows primary-verified; 44 remain. INPUT_GATE NOT_PASSED.",
   "canonical_write_readback_verified": true,
   "procedure_blob_sha": "934cae6ee4631b11ae7fdf122254e47bda6eb3f2",
   "templates": [
@@ -83,5 +107,5 @@
     "status": "FOLDER_CREATED_EMPTY_NO_SOURCE_FILES_MOVED",
     "policy": "REPLAY_CONTROL/ARCHIVE_LAYOUT_v1.0.0.md"
   },
-  "last_updated": "2026-12-05T00:32:24+09:00"
+  "last_updated": "2026-12-05T01:24:00+09:00"
 }
