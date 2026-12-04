@@ -26,7 +26,8 @@
   "quarantined_inputs": [
     "FreshCollection_v1/v2",
     "Fresh_v2 evaluation/ranking/scenarios/WST/PairMatrix/tickets/odds/freeze/settlement",
-    "all pre-reset R001-R004 assessments and progress records"
+    "all pre-reset R001-R004 assessments and progress records",
+    "Fresh v2 artifacts are not imported into the canonical GitHub run."
   ],
   "gates": {
     "input_gate": "NOT_PASSED",
@@ -47,7 +48,7 @@
     "runners": 15,
     "runner_data_groups_required": 105,
     "past_run_rows_required": 75,
-    "past_run_rows_primary_crosschecked_at_import": 25,
+    "past_run_rows_primary_crosschecked": 25,
     "remaining_primary_crosscheck_rows": 50
   },
   "child_branches": {
@@ -55,8 +56,10 @@
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue source-level coverage checks for R001 only. Do not use quarantined evaluation/freeze artifacts.",
+  "next_action": "Continue primary source cross-checks and complete runner-level coverage; no A-H evaluation until input gate passes.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
-  "r002_unlocked": false
+  "r002_unlocked": false,
+  "canonical_write_verified": true,
+  "canonical_readback_verified_at": "2026-12-04T14:27:00Z"
 }
