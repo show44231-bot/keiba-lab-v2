@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "replay_id": "R001",
+  "event": {
+    "date": "2024-10-27",
+    "venue": "東京",
+    "race": "11R",
+    "name": "第170回 天皇賞（秋）",
+    "surface": "芝",
+    "distance_m": 2000,
+    "field_size": 15
+  },
+  "status": "RESTARTED_FROM_ZERO / INPUT_RECOLLECTION_IN_PROGRESS",
+  "current_stage": "01_INPUT_COVERAGE",
+  "procedure_version": "1.0.0",
+  "procedure_ref": "REPLAY_CONTROL/PROCEDURE_v1.0.0.md",
+  "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
+  "exposure": "OUTCOME_EXPOSED_DIAGNOSTIC_ONLY",
+  "prediction_cutoff": "PRE_RACE_ONLY",
+  "accepted_inputs": [
+    "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Input_Snapshot_v1.md",
+    "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Primary_Historical_Form_Crosscheck_v1.md",
+    "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Primary_Historical_Form_Crosscheck_Run2_Addendum.md",
+    "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse02_PrimaryCrosscheck_20261204.md"
+  ],
+  "quarantined_inputs": [
+    "FreshCollection_v1/v2",
+    "Fresh_v2 evaluation/ranking/scenarios/WST/PairMatrix/tickets/odds/freeze/settlement",
+    "all pre-reset R001-R004 assessments and progress records"
+  ],
+  "gates": {
+    "input_gate": "NOT_PASSED",
+    "full_field_ah": "BLOCKED",
+    "scenarios": "BLOCKED",
+    "wst": "BLOCKED",
+    "axis": "BLOCKED",
+    "pair_matrix": "BLOCKED",
+    "ticket_freeze": "BLOCKED",
+    "odds_value": "LOCKED_UNTIL_TICKET_FREEZE",
+    "allocation": "LOCKED_UNTIL_ODDS_REVIEW",
+    "result_access": "LOCKED_UNTIL_FORECAST_AND_TICKET_FREEZE_REREAD",
+    "settlement": "BLOCKED",
+    "hr051_report": "BLOCKED",
+    "child_chasing": "WAITING_FOR_PARENT_COMPLETE"
+  },
+  "input_counts": {
+    "runners": 15,
+    "runner_data_groups_required": 105,
+    "past_run_rows_required": 75,
+    "past_run_rows_primary_crosschecked_at_import": 25,
+    "remaining_primary_crosscheck_rows": 50
+  },
+  "child_branches": {
+    "branch_01_selection_losers": "WAITING",
+    "branch_02_triangle": "WAITING",
+    "branch_03_popularity_longshots": "WAITING"
+  },
+  "next_action": "Continue source-level coverage checks for R001 only. Do not use quarantined evaluation/freeze artifacts.",
+  "parent_complete": false,
+  "all_three_child_branches_complete": false,
+  "r002_unlocked": false
+}
