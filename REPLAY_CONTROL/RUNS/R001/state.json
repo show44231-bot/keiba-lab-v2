@@ -10,8 +10,8 @@
     "distance_m": 2000,
     "field_size": 15
   },
-  "status": "AXIS_FIXED",
-  "current_stage": "07_PAIR_MATRIX",
+  "status": "TICKET_AND_FORECAST_FROZEN",
+  "current_stage": "09_ODDS_VALUE",
   "procedure_version": "1.0.0",
   "procedure_ref": "REPLAY_CONTROL/PROCEDURE_v1.0.0.md",
   "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
@@ -37,9 +37,9 @@
     "scenarios": "PASSED",
     "wst": "PASSED",
     "axis": "PASSED",
-    "pair_matrix": "UNBLOCKED",
-    "ticket_freeze": "BLOCKED",
-    "odds_value": "LOCKED_UNTIL_TICKET_FREEZE",
+    "pair_matrix": "PASSED",
+    "ticket_freeze": "PASSED",
+    "odds_value": "UNBLOCKED",
     "allocation": "LOCKED_UNTIL_ODDS_REVIEW",
     "result_access": "LOCKED_UNTIL_FORECAST_AND_TICKET_FREEZE_REREAD",
     "settlement": "BLOCKED",
@@ -85,29 +85,48 @@
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Stage 06 AxisDecision is complete and read back: AXIS_R001_01 = #1 ベラジオオペラ, selected from cross-scenario W/S consistency and demonstrated 2000m G1 ability, not from odds or popularity. Begin Stage 07 by generating all 105 unique unordered horse pairs twice (馬連 and ワイド) = 210 rows. Keep candidate generation, ticket-type eligibility, and final selection as separate fields. For every row preserve scenario-specific W/S/T witness, complementarity, joint-failure risks, generated/not-generated status, and selection reason. Do not use odds, popularity or result. Do not alter the frozen axis or ability ranking.",
+  "next_action": "Stages 07–08 are complete and read back. Five ticket rows are frozen in this exact order: 馬連⑫-⑭; 馬連①-⑫; 馬連⑦-⑭; ワイド①-⑨; ワイド①-⑥. Begin Stage 09 only: obtain the exact pre-off odds for each ticket using the matching bet type, with source URL, publication timestamp, retrieval timestamp and cutoff validation. Do not substitute win odds, another bet type, post-off odds or result-page data. Do not change the five combinations, bet types, row IDs or order. If comparable pre-off odds cannot be authenticated, record EV_NOT_RUN / VALUE_NOT_COMPARABLE and preserve the freeze. Do not open the target result yet.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
   "canonical_readback_verified_at": "2026-12-05",
   "last_checkpoint": {
-    "stage": "06_AXIS_FIXED / 07_PAIR_MATRIX_READY",
+    "stage": "08_FORECAST_AND_TICKET_FREEZE_COMPLETE / 09_ODDS_VALUE_READY",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/06_AXIS/R001_AxisDecision_v1.md",
-        "blob_sha": "16dcc1de31c8f927b91c3a56d516381e8aeac5b6",
-        "commit_sha": "1f60bf85f2fa3e0864bb546c8a8edfdfc643baad",
-        "axis_id": "AXIS_R001_01",
-        "horse_no": 1
+        "path": "REPLAY_CONTROL/RUNS/R001/07_PAIR_MATRIX/R001_PairMatrix_v1.csv",
+        "blob_sha": "5c3ff764c3a906d706f8b544445634f4ccf3a566",
+        "commit_sha": "fc45550931b86792863c5c28471afb5336856b12"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/07_PAIR_MATRIX/R001_PairSelection_v1.md",
+        "blob_sha": "be90b6621cf77f43148f88d8a72568b2100525d2",
+        "commit_sha": "4fe6a6ed150ade80cbc7d7c80b0f84403ad54501"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/08_TICKET_FREEZE/R001_TicketFreeze_v1.md",
+        "blob_sha": "d55cd1493dbce5495c4bfd96f84bc2ff799e7218",
+        "commit_sha": "69adce34d9a706fe8e2b54337f1e52e9e16501e8"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/08_TICKET_FREEZE/R001_ForecastFreeze_v1.md",
+        "blob_sha": "2c4701b9277b2767c6a49f2e9fa6e15b16239ade",
+        "commit_sha": "eb8fa1dcc09644da90655a87ba07c2774870c6a9"
       }
     ],
-    "input_gate": "PASSED",
-    "full_field_ah": "PASSED",
-    "scenarios": "PASSED",
-    "wst": "PASSED",
-    "axis": "PASSED",
+    "ticket_order": [
+      "T001 馬連 ⑫－⑭",
+      "T002 馬連 ①－⑫",
+      "T003 馬連 ⑦－⑭",
+      "T004 ワイド ①－⑨",
+      "T005 ワイド ①－⑥"
+    ],
+    "ticket_count": 5,
+    "total_budget_yen": 20000,
+    "odds": "NOT_ACCESSED",
+    "result_access": "LOCKED",
     "saved_at": "2026-12-05"
   },
-  "last_updated": "2026-12-05T08:20:00+09:00"
+  "last_updated": "2026-12-05T08:30:00+09:00"
 }
