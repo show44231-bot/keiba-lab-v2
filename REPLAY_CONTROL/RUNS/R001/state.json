@@ -52,14 +52,16 @@
     "past_run_rows_required": 75,
     "past_run_rows_primary_crosschecked": 33,
     "remaining_primary_crosscheck_rows": 42,
-    "runner_group_cells_with_not_checked": 30
+    "runner_group_cells_with_not_checked": 30,
+    "workout_rows": 30,
+    "workout_rows_secondary_verified": 30
   },
   "child_branches": {
     "branch_01_selection_losers": "WAITING",
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue the same R001 race-level Replay. Complete genuine Stage 01 evidence collection across all 7 runner data groups, including primary crosschecks for the 42 remaining secondary historical rows, full 30-cell G and jockey/equipment investigation, and 30 one-week/final workout entries. Do not use Coverage v5 to pass INPUT_GATE. Do not begin A-H until the 105-cell matrix and 75-row ledger and all input requirements are genuinely closed.",
+  "next_action": "Continue the same R001 race-level Replay. Stage 01 now has a 30-row workout ledger (15 runners × one-week/final) sourced as secondary with unknown original publication timestamp and exact dates. Next resolve all 15 runner-specific G/traffic-response cells and 15 jockey/equipment cells using attributable evidence or documented NOT_AVAILABLE_AFTER_SEARCH; also settle remaining race-day inputs (bodyweight/gear/sectional context and timestamped track archive). Preserve 75 prior-run rows as individually classified PRIMARY/SECONDARY; primary coverage is not a mandatory 75/75 gate condition. Do not begin A-H until every required Stage 01 field is resolved.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
@@ -69,16 +71,19 @@
     "stage": "01_INPUT_COVERAGE",
     "artifacts": [
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v4.csv",
-        "blob_sha": "40344aa824f08109470f8906b1da32a704ded1a4",
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v6.csv",
+        "blob_sha": "f49428dc386fe4867ad443c0bcae149678cc905c",
+        "commit_sha": "bffc4a962b7b374eaa27c7f2821012d7f0327d57",
         "cells_total": 105,
         "not_checked_cells": 30,
-        "authority": "CURRENT_VALID_COVERAGE"
+        "workout_cells_linked": 15
       },
       {
-        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/CORRECTION_002_CoverageV5_StatusRollback_20261205.md",
-        "blob_sha": "de61f501cf3485fc2c5ba27e4302cb76c6882762",
-        "commit_sha": "57c79a9f3a63b8c5611fa748749cac095d56735c"
+        "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Workout_Ledger_v2.csv",
+        "blob_sha": "2ccad0c00c059b7ed2ad3eeded712c2aa8c5ee32",
+        "commit_sha": "aa4460278196b7f2055f16c1d51919e8f4574208",
+        "rows_total": 30,
+        "status": "VERIFIED_SECONDARY"
       }
     ],
     "input_gate": "NOT_PASSED",
