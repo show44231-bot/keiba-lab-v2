@@ -63,7 +63,7 @@
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
-  "canonical_readback_verified_at": "2026-12-04T14:27:00Z",
+  "canonical_readback_verified_at": "2026-12-05T00:32:24+09:00",
   "last_checkpoint": {
     "stage": "01_INPUT_COVERAGE",
     "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse04_PrimaryCrosscheck_20261205.md",
@@ -72,6 +72,8 @@
     "primary_crosschecked_rows": 29,
     "remaining_primary_crosscheck_rows": 46,
     "input_gate": "NOT_PASSED",
-    "saved_at": "2026-12-05T00:32:24+09:00"
+    "saved_at": "2026-12-05T00:32:24+09:00",
+    "artifact_commit_sha": "fceda3d77be598e326b809b97a622dd3d578c505",
+    "manifest_commit_sha": "8475e989c58d150adebba9f5d0f610e173274c43"
   }
 }
