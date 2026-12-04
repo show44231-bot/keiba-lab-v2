@@ -10,8 +10,8 @@
     "distance_m": 2000,
     "field_size": 15
   },
-  "status": "R001_COMPLETE",
-  "current_stage": "COMPLETE",
+  "status": "CHILD_01_02_COMPLETE_CHILD_03_READY",
+  "current_stage": "13_CHILD_BRANCH_03_POPULARITY_LONGSHOTS",
   "procedure_version": "1.0.0",
   "procedure_ref": "REPLAY_CONTROL/PROCEDURE_v1.0.0.md",
   "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
@@ -82,35 +82,54 @@
   },
   "child_branches": {
     "branch_01_selection_losers": "COMPLETE",
-    "branch_02_triangle_pairs": "COMPLETE",
-    "branch_03_popularity_longshots": "COMPLETE"
+    "branch_02_triangle": "COMPLETE",
+    "branch_03_popularity_longshots": "READY"
   },
-  "next_action": "R001 parent, HR-051, and child branches ①②③ are complete. R002 is procedurally unlocked but not initialized. Start R002 only after selecting its target race and creating a fresh pre-race input snapshot. Do not carry R001 rankings, scenarios, W/S/T, tickets, odds or P&L into R002. Fresh-series cross-Replay P&L remains disabled.",
+  "next_action": "Begin child branch ③ only under 99_CHILD_CHASING/03_POPULARITY_LONGSHOTS. Use the 2024-10-27 06:53 pre-off single-win odds snapshot from akikeiba solely to identify the longshot search pool. For this Replay only, use the observed market gap between rank 7 at 16.5x and rank 8 at 43.7x to define ranks 8-15 as the exploratory pool; do not turn this into a permanent cutoff. Ability evidence and candidate selection must still come only from frozen A-H, scenarios, W/S/T and PairMatrix. Search only generated-but-not-selected PairMatrix rows with at least one pool horse; no parent or prior child mutation. Use up to 10 additions plus five parent baseline rows (15 total) and an independent 20,000円 budget. R002 remains locked until child ③ is complete.",
   "parent_complete": true,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
   "canonical_readback_verified_at": "2026-12-05",
   "last_checkpoint": {
-    "stage": "R001_COMPLETE",
-    "parent_index": {
-      "path": "REPLAY_CONTROL/RUNS/R001/R001_ParentIndex_v1.md",
-      "blob_sha": "be6bc0d870a83bd5546f44932fc9b0e68e5b36af",
-      "commit_sha": "b5d74508d335f1eee941c7c2c6fade6423eae04e"
-    },
-    "child_completion": {
-      "path": "REPLAY_CONTROL/RUNS/R001/99_CHILD_CHASING/R001_ChildBranches_Completion_v1.md",
-      "commit_sha": "4ebbda229fee1bc8e023577186ba405ad0fa67ad"
-    },
+    "stage": "CHILD_01_02_COMPLETE / CHILD_03_READY",
+    "artifacts": [
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/99_CHILD_CHASING/01_SELECTION_LOSERS/R001_Child01_TicketFreeze_v2.csv",
+        "blob_sha": "21446840fff682689a39b4f76c2b013e7f5784b7"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/99_CHILD_CHASING/01_SELECTION_LOSERS/R001_Child01_Completion_v2.md",
+        "blob_sha": "2a61c83af13c25597dc26c3817e3475430872dbe"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/99_CHILD_CHASING/01_SELECTION_LOSERS/CORRECTION_011_Child01_TicketFreeze_Rows_20261205.md",
+        "blob_sha": "8fb73e20573c6d6d370633abb5ae6114e2585718"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/99_CHILD_CHASING/02_TRIANGLE_PAIRS/R001_Child02_Completion_v2.md",
+        "blob_sha": "a4d230e02ae74d168f4cd67afe38fb1d61bcc0df"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/99_CHILD_CHASING/02_TRIANGLE_PAIRS/R001_Child02_Settlement_v2.md",
+        "blob_sha": "4a9ac92f28213343af3de0bea14fc1d3af45282c"
+      },
+      {
+        "path": "REPLAY_CONTROL/RUNS/R001/99_CHILD_CHASING/02_TRIANGLE_PAIRS/CORRECTION_010_Child02_NetROI_20261205.md",
+        "blob_sha": "b6cab1038ad131ec8f44f5e781bc5d1a934830ad"
+      }
+    ],
+    "parent_complete": true,
     "child_branches": {
       "branch_01_selection_losers": "COMPLETE",
-      "branch_02_triangle_pairs": "COMPLETE",
-      "branch_03_popularity_longshots": "COMPLETE"
+      "branch_02_triangle": "COMPLETE",
+      "branch_03_popularity_longshots": "READY"
     },
-    "r002": "UNLOCKED_NOT_STARTED",
-    "saved_at": "2026-12-05"
+    "r002_unlocked": false,
+    "saved_at": "2026-12-05",
+    "hr051_current_version": "v2"
   },
-  "last_updated": "2026-12-05T09:40:00+09:00",
+  "last_updated": "2026-12-05T09:25:00+09:00",
   "next_replay": "R002",
   "next_replay_status": "UNLOCKED_NOT_STARTED"
 }
