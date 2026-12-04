@@ -21,7 +21,8 @@
     "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Input_Snapshot_v1.md",
     "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Primary_Historical_Form_Crosscheck_v1.md",
     "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Primary_Historical_Form_Crosscheck_Run2_Addendum.md",
-    "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse02_PrimaryCrosscheck_20261204.md"
+    "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse02_PrimaryCrosscheck_20261204.md",
+    "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse04_PrimaryCrosscheck_20261205.md"
   ],
   "quarantined_inputs": [
     "FreshCollection_v1/v2",
@@ -48,8 +49,8 @@
     "runners": 15,
     "runner_data_groups_required": 105,
     "past_run_rows_required": 75,
-    "past_run_rows_primary_crosschecked": 25,
-    "remaining_primary_crosscheck_rows": 50,
+    "past_run_rows_primary_crosschecked": 29,
+    "remaining_primary_crosscheck_rows": 46,
     "runner_group_cells_with_not_checked": 30
   },
   "child_branches": {
@@ -57,10 +58,20 @@
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue primary validation of 50 remaining prior-start rows and resolve 30 NOT_CHECKED runner-group cells; then rerun INPUT_GATE.",
+  "next_action": "Continue primary validation of 46 remaining prior-start rows and resolve 30 NOT_CHECKED runner-group cells; then rerun INPUT_GATE.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
-  "canonical_readback_verified_at": "2026-12-04T14:27:00Z"
+  "canonical_readback_verified_at": "2026-12-04T14:27:00Z",
+  "last_checkpoint": {
+    "stage": "01_INPUT_COVERAGE",
+    "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse04_PrimaryCrosscheck_20261205.md",
+    "artifact_blob_sha": "d98337ac8e6e87ba7db0a96b13c5c4a801d7e61a",
+    "rows_added": 4,
+    "primary_crosschecked_rows": 29,
+    "remaining_primary_crosscheck_rows": 46,
+    "input_gate": "NOT_PASSED",
+    "saved_at": "2026-12-05T00:32:24+09:00"
+  }
 }
