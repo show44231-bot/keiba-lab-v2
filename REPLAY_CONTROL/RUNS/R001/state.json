@@ -10,8 +10,8 @@
     "distance_m": 2000,
     "field_size": 15
   },
-  "status": "PARENT_COMPLETE_CHILD_BRANCHES_READY",
-  "current_stage": "13_CHILD_BRANCH_01_SELECTION_LOSERS",
+  "status": "R001_COMPLETE",
+  "current_stage": "COMPLETE",
   "procedure_version": "1.0.0",
   "procedure_ref": "REPLAY_CONTROL/PROCEDURE_v1.0.0.md",
   "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
@@ -81,54 +81,36 @@
     "past_run_rows_with_explicit_field_gaps": 9
   },
   "child_branches": {
-    "branch_01_selection_losers": "READY",
-    "branch_02_triangle": "WAITING_FOR_BRANCH_01",
-    "branch_03_popularity_longshots": "WAITING_FOR_BRANCH_02"
+    "branch_01_selection_losers": "COMPLETE",
+    "branch_02_triangle_pairs": "COMPLETE",
+    "branch_03_popularity_longshots": "COMPLETE"
   },
-  "next_action": "Parent R001 is complete: result release, five-row settlement, and 13-section HR-051 have been saved and read back. Begin child branch ① selection-loser candidates in 99_CHILD_CHASING only. Keep parent A-H, scenarios, W/S/T, axis, PairMatrix, TicketFreeze, ForecastFreeze, odds review, allocation and settlement immutable. Child ① must replay only candidates that were GENERATED but NOT_SELECTED; do not conflate them with NOT_GENERATED pairs. Use no odds/popularity for ability evidence. After child ① is complete and read back, proceed to child ② triangle pairs, then child ③ popularity-longshot search pool; popularity may define the search pool only and must never create ability evidence. R002 remains locked until all three child branches complete.",
+  "next_action": "R001 parent, HR-051, and child branches ①②③ are complete. R002 is procedurally unlocked but not initialized. Start R002 only after selecting its target race and creating a fresh pre-race input snapshot. Do not carry R001 rankings, scenarios, W/S/T, tickets, odds or P&L into R002. Fresh-series cross-Replay P&L remains disabled.",
   "parent_complete": true,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
   "canonical_readback_verified_at": "2026-12-05",
   "last_checkpoint": {
-    "stage": "12_HR051_COMPLETE / 13_CHILD_BRANCH_01_READY",
-    "artifacts": [
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/11_RESULT/R001_ResultRelease_v1.md",
-        "blob_sha": "e0e1ed95caedc50aa896f68f335f92f2ebfede09",
-        "commit_sha": "3e068e1d33a4bfee0cfb586e90bd8da543fa19ce"
-      },
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/11_RESULT/R001_Settlement_v1.csv",
-        "blob_sha": "1e7d4f96da14a9a68437e94395ff4ce3335da945",
-        "commit_sha": "ff1dc672c50aa6faa8a57faa53b08d460afffe6e"
-      },
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/11_RESULT/R001_Settlement_v1.md",
-        "blob_sha": "cdea02d9e2e3f840470a0e3f4b426575465d8ffb",
-        "commit_sha": "eb4db6150531af0dad6459b4d845a27c92f75271"
-      },
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/12_HR051/R001_HR-051_v2.md",
-        "blob_sha": "9c763a2ac47858c77e2898c7857744af13f1d0e4",
-        "commit_sha": "7af8d71a65c7e3331231b73ac81c894c6e4a5e7b"
-      },
-      {
-        "path": "REPLAY_CONTROL/RUNS/R001/12_HR051/CORRECTION_009_HR051_NetROI_20261205.md",
-        "blob_sha": "651f3ac31d2c597f9de82e831ff5ab6628de867e",
-        "commit_sha": "f1d75f9226b9e709076fcd3f246098e86e5eab80"
-      }
-    ],
-    "parent_complete": true,
-    "child_branches": {
-      "branch_01_selection_losers": "READY",
-      "branch_02_triangle": "WAITING_FOR_BRANCH_01",
-      "branch_03_popularity_longshots": "WAITING_FOR_BRANCH_02"
+    "stage": "R001_COMPLETE",
+    "parent_index": {
+      "path": "REPLAY_CONTROL/RUNS/R001/R001_ParentIndex_v1.md",
+      "blob_sha": "be6bc0d870a83bd5546f44932fc9b0e68e5b36af",
+      "commit_sha": "b5d74508d335f1eee941c7c2c6fade6423eae04e"
     },
-    "r002_unlocked": false,
-    "saved_at": "2026-12-05",
-    "hr051_current_version": "v2"
+    "child_completion": {
+      "path": "REPLAY_CONTROL/RUNS/R001/99_CHILD_CHASING/R001_ChildBranches_Completion_v1.md",
+      "commit_sha": "4ebbda229fee1bc8e023577186ba405ad0fa67ad"
+    },
+    "child_branches": {
+      "branch_01_selection_losers": "COMPLETE",
+      "branch_02_triangle_pairs": "COMPLETE",
+      "branch_03_popularity_longshots": "COMPLETE"
+    },
+    "r002": "UNLOCKED_NOT_STARTED",
+    "saved_at": "2026-12-05"
   },
-  "last_updated": "2026-12-05T09:15:00+09:00"
+  "last_updated": "2026-12-05T09:40:00+09:00",
+  "next_replay": "R002",
+  "next_replay_status": "UNLOCKED_NOT_STARTED"
 }
