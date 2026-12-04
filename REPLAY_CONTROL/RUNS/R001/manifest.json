@@ -118,11 +118,32 @@
       "remaining_primary_crosscheck_rows": 47,
       "source_ledger_blob_sha": "dc657ca7dcd794526a567c3da76d0abf5c2dd82e",
       "commit_sha": "d8307f47464bf4b037526bb362d8091cd87eb551"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Primary_Historical_Form_Crosscheck_Run3_Addendum.md",
+      "blob_sha": "5ff44e93f2b91b8ff4d40b28bc317b9e2ed255f7",
+      "classification": "ACCEPTED_POST_RESET_JRA_PRIMARY_CROSSCHECK_RUN3",
+      "verified_rows": 5,
+      "runner_numbers": [
+        "02",
+        "04"
+      ],
+      "commit_sha": "31b742942c411c647d31b49b8f03132066528b23"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v5.csv",
+      "blob_sha": "6de90ff70735122d47b01ed88cb9f31c6ed3b288",
+      "classification": "PAST_RUN_LEDGER_V5_INTEGRATES_FIVE_NEW_JRA_PRIMARY_ROWS",
+      "rows_total": 75,
+      "unique_runner_start_rows": 75,
+      "primary_crosschecked_rows": 33,
+      "remaining_primary_crosscheck_rows": 42,
+      "commit_sha": "63fea1d78c0bace560c6d0381297873eb4d39add"
     }
   ],
   "stage_freezes": [],
   "result_access": "LOCKED",
-  "notes": "Correction: v3 had appended a duplicate Horse06 Osaka Cup row rather than replacing the existing secondary row. v3 is superseded and must not be used. v4 restores exactly 75 unique runner/start rows and changes Horse06 prior-start #2 to VERIFIED_PRIMARY. Primary cross-checked rows 32/75; NOT_CHECKED cells 30/105. INPUT_GATE NOT_PASSED. CORRECTION_001: GitHub readback audit of Ledger v4 status column found 28 VERIFIED_PRIMARY / 75, not 32 / 75. Ledger content unchanged; prior count claim superseded. See REPLAY_CONTROL/RUNS/R001/00_INPUT/CORRECTION_001_LedgerCountAudit_20261205.md.",
+  "notes": "Correction: v3 had appended a duplicate Horse06 Osaka Cup row rather than replacing the existing secondary row. v3 is superseded and must not be used. v4 restores exactly 75 unique runner/start rows and changes Horse06 prior-start #2 to VERIFIED_PRIMARY. Primary cross-checked rows 32/75; NOT_CHECKED cells 30/105. INPUT_GATE NOT_PASSED. CORRECTION_001: GitHub readback audit of Ledger v4 status column found 28 VERIFIED_PRIMARY / 75, not 32 / 75. Ledger content unchanged; prior count claim superseded. See REPLAY_CONTROL/RUNS/R001/00_INPUT/CORRECTION_001_LedgerCountAudit_20261205.md. Run 3 addendum verified 5 additional JRA primary historical-form rows (Horse02 #5; Horse04 #2-#5). Ledger v5 has 75 unique rows, 33 VERIFIED_PRIMARY and 42 VERIFIED_SECONDARY. Target-race outcome remains excluded.",
   "canonical_write_readback_verified": true,
   "procedure_blob_sha": "934cae6ee4631b11ae7fdf122254e47bda6eb3f2",
   "templates": [
