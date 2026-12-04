@@ -1,0 +1,6 @@
+"child_order","parent_or_child","ticket_type","horse_pair","horse_names","source_pairmatrix_row_id","status","allocation_yen","note"
+"1","PARENT_BASELINE","馬連","12-14","UNCHANGED_FROM_PARENT_FREEZE","PARENT_TICKET_FREEZE","FROZEN_BASELINE","","Parent frozen baseline; unchanged"
+"2","PARENT_BASELINE","馬連","1-12","UNCHANGED_FROM_PARENT_FREEZE","PARENT_TICKET_FREEZE","FROZEN_BASELINE","","Parent frozen baseline; unchanged"
+"3","PARENT_BASELINE","馬連","7-14","UNCHANGED_FROM_PARENT_FREEZE","PARENT_TICKET_FREEZE","FROZEN_BASELINE","","Parent frozen baseline; unchanged"
+"4","PARENT_BASELINE","ワイド","1-9","UNCHANGED_FROM_PARENT_FREEZE","PARENT_TICKET_FREEZE","FROZEN_BASELINE","","Parent frozen baseline; unchanged"
+"5","PARENT_BASELINE","ワイド","1-6","UNCHANGED_FROM_PARENT_FREEZE","PARENT_TICKET_FREEZE","FROZEN_BASELINE","","Parent frozen baseline; unchanged"
