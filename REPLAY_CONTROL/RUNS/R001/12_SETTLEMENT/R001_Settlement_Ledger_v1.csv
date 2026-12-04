@@ -1,0 +1,6 @@
+"order","ticket_id","pair_matrix_row_id","ticket_type","combination","finish_evidence","investment_yen","payout_yen","profit_loss_yen","settlement_status","gross_roi_pct","net_roi_pct","actual_purchase_evidence"
+"1","T001","R001-PM-101-UMAREN","馬連","12-14","#12 13着 / #14 8着","4000","0","-4000","NO_HIT","0","-100","NONE — historical simulation only"
+"2","T002","R001-PM-011-UMAREN","馬連","1-12","#1 6着 / #12 13着","4000","0","-4000","NO_HIT","0","-100","NONE — historical simulation only"
+"3","T003","R001-PM-076-UMAREN","馬連","7-14","#7 1着 / #14 8着","4000","0","-4000","NO_HIT","0","-100","NONE — historical simulation only"
+"4","T004","R001-PM-008-WIDE","ワイド","1-9","#1 6着 / #9 3着","4000","0","-4000","NO_HIT","0","-100","NONE — historical simulation only"
+"5","T005","R001-PM-005-WIDE","ワイド","1-6","#1 6着 / #6 7着","4000","0","-4000","NO_HIT","0","-100","NONE — historical simulation only"
