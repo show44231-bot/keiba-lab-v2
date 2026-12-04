@@ -58,24 +58,22 @@
     "branch_02_triangle": "WAITING",
     "branch_03_popularity_longshots": "WAITING"
   },
-  "next_action": "Continue primary validation of 44 remaining prior-start rows and resolve 30 NOT_CHECKED runner-group cells; then rerun INPUT_GATE.",
+  "next_action": "Integrate the accepted #6 Osaka Cup primary cross-check into a new Past Run Ledger and Coverage Matrix version, then continue remaining 43 unverified prior-start rows and 30 NOT_CHECKED runner-group cells.",
   "parent_complete": false,
   "all_three_child_branches_complete": false,
   "r002_unlocked": false,
   "canonical_write_verified": true,
-  "canonical_readback_verified_at": "2026-12-05T01:24:00+09:00",
+  "canonical_readback_verified_at": "PENDING_READBACK",
   "last_checkpoint": {
     "stage": "01_INPUT_COVERAGE",
-    "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse05_PrimaryCrosscheck_20261205.md",
-    "artifact_blob_sha": "f4c21a03f157e9fe97647beb6d072daa8caa054b",
-    "rows_added": 2,
-    "primary_crosscrosschecked_rows": 31,
-    "remaining_primary_crosscheck_rows": 44,
+    "artifact": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Horse06_PrimaryCrosscheck_20261205.md",
+    "artifact_blob_sha": null,
+    "rows_added_pending_ledger_integration": 1,
+    "primary_crosschecked_rows_in_ledger": 31,
+    "ledger_integration": "PENDING",
     "input_gate": "NOT_PASSED",
-    "saved_at": "2026-12-05T01:24:00+09:00",
-    "artifact_commit_sha": "4a4d91d95bffa5264ecaab47d1d4f8958457bf91",
-    "ledger_commit_sha": "31f127f4f06d9e35dbb0ebfbcc047c0b9c5a9c11",
-    "coverage_commit_sha": "368925f48c31970344fb98180adc1cadce47b516",
-    "manifest_commit_sha": "a8a5adb8da579b75415d470ed47b98ba1f176dad"
+    "saved_at": "2026-12-05T02:30:00+09:00",
+    "artifact_commit_sha": "fc700640bf73794a741f9fdbb1d63bc001b7e5e0",
+    "manifest_commit_sha": "c24a95fbf1637ef8cd6d1a5f31756afd7eb95f17"
   }
 }
