@@ -80,11 +80,25 @@
       "source_url": "https://www.jra.go.jp/datafile/seiseki/g1/osaka/result/osaka2024.html",
       "status": "VERIFIED_PRIMARY_CONTENT_REREAD",
       "blob_sha": "52d21c1b7fa601ad2b4d59357b53c9580cac8b91"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Past_Run_Ledger_v3.csv",
+      "classification": "PAST_RUN_LEDGER_V3_INTEGRATES_HORSE06_OSAKA_CUP_PRIMARY",
+      "rows_total": 75,
+      "primary_crosschecked_rows": 32,
+      "commit_sha": "16e1918c8ce70680ba3116974a014158650d2120"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v3.csv",
+      "classification": "RUNNER_GROUP_COVERAGE_V3_HORSE06_PAST_RUN_UPDATE",
+      "cells_total": 105,
+      "not_checked_cells": 30,
+      "commit_sha": "62a1c952f2a088e85ad38c4d80a969fb32851f01"
     }
   ],
   "stage_freezes": [],
   "result_access": "LOCKED",
-  "notes": "R001 #6 Sol Oriens 2024 Osaka Cup primary source cross-check saved as accepted post-reset source-check; ledger v2 remains at 31/75 until next versioned ledger integration. INPUT_GATE NOT_PASSED.",
+  "notes": "R001 #6 Osaka Cup primary cross-check integrated as a new ledger and coverage version. Primary cross-checked rows 32/75; NOT_CHECKED runner-group cells remain 30/105. INPUT_GATE NOT_PASSED.",
   "canonical_write_readback_verified": true,
   "procedure_blob_sha": "934cae6ee4631b11ae7fdf122254e47bda6eb3f2",
   "templates": [
@@ -117,5 +131,5 @@
     "status": "FOLDER_CREATED_EMPTY_NO_SOURCE_FILES_MOVED",
     "policy": "REPLAY_CONTROL/ARCHIVE_LAYOUT_v1.0.0.md"
   },
-  "last_updated": "2026-12-05T02:30:00+09:00"
+  "last_updated": "2026-12-05T03:31:00+09:00"
 }
