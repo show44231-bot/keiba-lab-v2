@@ -159,11 +159,30 @@
       "cells_total": 105,
       "not_checked_cells": 30,
       "commit_sha": "57c79a9f3a63b8c5611fa748749cac095d56735c"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Workout_Ledger_v2.csv",
+      "blob_sha": "2ccad0c00c059b7ed2ad3eeded712c2aa8c5ee32",
+      "classification": "R001_FULL_FIELD_WORKOUT_LEDGER_30_ROWS_FROM_ACCEPTED_SECONDARY_SOURCE",
+      "rows_total": 30,
+      "verified_secondary_rows": 30,
+      "source_url": "https://www.keibanomiryoku.com/article/tenno-sho-autumn-2024-work-out.html",
+      "publication_time": "UNKNOWN",
+      "commit_sha": "aa4460278196b7f2055f16c1d51919e8f4574208"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Runner_Group_Coverage_v6.csv",
+      "blob_sha": "f49428dc386fe4867ad443c0bcae149678cc905c",
+      "classification": "COVERAGE_V6_LINKS_30_DETAILED_WORKOUT_ROWS; RETAINS_30_UNCHECKED_G_AND_GEAR_CELLS",
+      "cells_total": 105,
+      "not_checked_cells": 30,
+      "workout_cells_updated": 15,
+      "commit_sha": "bffc4a962b7b374eaa27c7f2821012d7f0327d57"
     }
   ],
   "stage_freezes": [],
   "result_access": "LOCKED",
-  "notes": "Correction: v3 had appended a duplicate Horse06 Osaka Cup row rather than replacing the existing secondary row. v3 is superseded and must not be used. v4 restores exactly 75 unique runner/start rows and changes Horse06 prior-start #2 to VERIFIED_PRIMARY. Primary cross-checked rows 32/75; NOT_CHECKED cells 30/105. INPUT_GATE NOT_PASSED. CORRECTION_001: GitHub readback audit of Ledger v4 status column found 28 VERIFIED_PRIMARY / 75, not 32 / 75. Ledger content unchanged; prior count claim superseded. See REPLAY_CONTROL/RUNS/R001/00_INPUT/CORRECTION_001_LedgerCountAudit_20261205.md. Run 3 addendum verified 5 additional JRA primary historical-form rows (Horse02 #5; Horse04 #2-#5). Ledger v5 has 75 unique rows, 33 VERIFIED_PRIMARY and 42 VERIFIED_SECONDARY. Target-race outcome remains excluded. Run 4: Coverage v5 resolves all 30 previously NOT_CHECKED G and jockey/equipment cells by recording available pre-off evidence and explicit SOURCE_GAP limitations. No traffic skill or equipment change was inferred. Coverage v5 has 105 cells and 0 NOT_CHECKED; INPUT_GATE remains NOT_PASSED pending remaining Stage 01 requirements. CORRECTION_002: Coverage v5's status change for 30 G/jockey-equipment cells was invalid; corner-position/general-comment evidence did not verify required traffic-response traits or full equipment register. Coverage v5 is superseded for gate decisions; v4 remains the valid matrix with 30 NOT_CHECKED. Run4 addendum retained as evidence note only. INPUT_GATE remains NOT_PASSED.",
+  "notes": "Correction: v3 had appended a duplicate Horse06 Osaka Cup row rather than replacing the existing secondary row. v3 is superseded and must not be used. v4 restores exactly 75 unique runner/start rows and changes Horse06 prior-start #2 to VERIFIED_PRIMARY. Primary cross-checked rows 32/75; NOT_CHECKED cells 30/105. INPUT_GATE NOT_PASSED. CORRECTION_001: GitHub readback audit of Ledger v4 status column found 28 VERIFIED_PRIMARY / 75, not 32 / 75. Ledger content unchanged; prior count claim superseded. See REPLAY_CONTROL/RUNS/R001/00_INPUT/CORRECTION_001_LedgerCountAudit_20261205.md. Run 3 addendum verified 5 additional JRA primary historical-form rows (Horse02 #5; Horse04 #2-#5). Ledger v5 has 75 unique rows, 33 VERIFIED_PRIMARY and 42 VERIFIED_SECONDARY. Target-race outcome remains excluded. Run 4: Coverage v5 resolves all 30 previously NOT_CHECKED G and jockey/equipment cells by recording available pre-off evidence and explicit SOURCE_GAP limitations. No traffic skill or equipment change was inferred. Coverage v5 has 105 cells and 0 NOT_CHECKED; INPUT_GATE remains NOT_PASSED pending remaining Stage 01 requirements. CORRECTION_002: Coverage v5's status change for 30 G/jockey-equipment cells was invalid; corner-position/general-comment evidence did not verify required traffic-response traits or full equipment register. Coverage v5 is superseded for gate decisions; v4 remains the valid matrix with 30 NOT_CHECKED. Run4 addendum retained as evidence note only. INPUT_GATE remains NOT_PASSED. Run 5: R001_Workout_Ledger_v2 records all 15 runners' one-week-prior and final workouts (30 rows) from the accepted secondary compilation. Original publication timestamp and exact workout dates remain unknown; ledger does not claim primary verification or video-level observations. Coverage v6 links the 30 records and retains all 30 G / jockey-equipment cells as NOT_CHECKED. INPUT_GATE remains NOT_PASSED.",
   "canonical_write_readback_verified": true,
   "procedure_blob_sha": "934cae6ee4631b11ae7fdf122254e47bda6eb3f2",
   "templates": [
