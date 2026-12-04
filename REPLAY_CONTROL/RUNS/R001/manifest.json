@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "replay_id": "R001",
   "procedure_version": "1.0.0",
-  "state": "WST_COMPLETE",
+  "state": "AXIS_FIXED",
   "pinned_start_commit": "fb9a9268fc66f5922da1167d9effa581430087f8",
   "input_artifacts": [
     {
@@ -664,7 +664,7 @@
     "status": "FOLDER_CREATED_EMPTY_NO_SOURCE_FILES_MOVED",
     "policy": "REPLAY_CONTROL/ARCHIVE_LAYOUT_v1.0.0.md"
   },
-  "last_updated": "2026-12-05T08:15:00+09:00",
+  "last_updated": "2026-12-05T08:20:00+09:00",
   "stage_artifacts": [
     {
       "path": "REPLAY_CONTROL/RUNS/R001/03_AH_FULL_FIELD/R001_AH_FullField_Evaluation_v1.md",
@@ -705,6 +705,15 @@
       "classification": "STAGE_05_WST_ASSIGNMENT; 15_RUNNERS_X_3_SCENARIOS",
       "scenario_rows": 45,
       "commit_sha": "0452c7084b0291d570ff7460e2c059377026db14"
+    },
+    {
+      "path": "REPLAY_CONTROL/RUNS/R001/06_AXIS/R001_AxisDecision_v1.md",
+      "blob_sha": "16dcc1de31c8f927b91c3a56d516381e8aeac5b6",
+      "classification": "STAGE_06_AXIS_FIXED_BEFORE_ODDS",
+      "axis_id": "AXIS_R001_01",
+      "horse_no": 1,
+      "market_data": "NOT_ACCESSED",
+      "commit_sha": "1f60bf85f2fa3e0864bb546c8a8edfdfc643baad"
     }
   ]
 }
