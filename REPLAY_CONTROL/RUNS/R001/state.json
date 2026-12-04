@@ -141,7 +141,7 @@
       },
       {
         "path": "REPLAY_CONTROL/RUNS/R001/00_INPUT/R001_Race_Common_Input_Ledger_v4.csv",
-        "blob_sha": "ecf3f121d378148a3b52e1b7ef86ff6bc8a41b91",
+        "blob_sha": "14c1bcdebe038424526ee92d2b1e97e8615aad58",
         "rows_total": 20,
         "columns": 13,
         "commit_sha": "c8422304a90ff0e10c9810b81df74b08109b9a47"
@@ -150,5 +150,5 @@
     "input_gate": "NOT_PASSED",
     "saved_at": "2026-12-05"
   },
-  "last_updated": "2026-12-05T07:55:00+09:00"
+  "last_updated": "2026-12-05T07:56:00+09:00"
 }
