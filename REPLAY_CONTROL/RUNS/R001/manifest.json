@@ -66,5 +66,13 @@
       "blob_sha": "ff3fc9b459f5a46840f80a2896a08b5b39f0e681",
       "status": "TEMPLATE_ONLY"
     }
-  ]
+  ],
+  "archive": {
+    "provider": "Dropbox",
+    "root": "/KeibaLab_Replay_Archive",
+    "race_folder": "/KeibaLab_Replay_Archive/R001_2024-10-27_Tokyo11_TennoShoAutumn",
+    "folder_id": "id:6S-r0I8uqdAAAAAAAAAACw",
+    "status": "FOLDER_CREATED_EMPTY_NO_SOURCE_FILES_MOVED",
+    "policy": "REPLAY_CONTROL/ARCHIVE_LAYOUT_v1.0.0.md"
+  }
 }
