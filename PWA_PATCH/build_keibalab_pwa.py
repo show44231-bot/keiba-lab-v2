@@ -28,7 +28,9 @@ roles:{win:splitList('s'+n+'w'),second:splitList('s'+n+'s'),third:splitList('s'+
 }));
 const sameRace=String(window.KeibaLabHorseAssessmentRaceId||'')===String($('predRace').value||'');
 const horseAssessments=sameRace&&Array.isArray(window.KeibaLabHorseAssessments)?window.KeibaLabHorseAssessments:[];
-const profileId=document.getElementById('keibaRaceProfile')?.value||'standard';\nconst profileInput=KeibaLabRaceProfiles.apply({roster,top5,top8,scenarios,horseAssessments},profileId);\ngenerated=KeibaLabSelector.buildPortfolios(profileInput);\ngenerated.profile_id=profileInput.profile_id;generated.profile_label=profileInput.profile_label;
+const profileId=document.getElementById('keibaRaceProfile')?.value||'standard';
+const profileInput=KeibaLabRaceProfiles.apply({roster,top5,top8,scenarios,horseAssessments},profileId);
+generated=KeibaLabSelector.buildPortfolios(profileInput);\ngenerated.profile_id=profileInput.profile_id;generated.profile_label=profileInput.profile_label;
 renderGenerated();
 }catch(e){alert(e.message)}
 }
