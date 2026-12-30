@@ -1,6 +1,13 @@
 name: Build KeibaLab iPhone PWA v2.3
 
 on:
+  push:
+    branches:
+      - feat/third-place-survival-audit-2026-12-30
+    paths:
+      - "PWA_PATCH/**"
+      - "KeibaLab_V2_2_iPhone.zip"
+      - ".github/workflows/build-pwa-v2-3.yml"
   workflow_dispatch:
 
 permissions:
@@ -31,6 +38,7 @@ jobs:
           node PWA_PATCH/test-selector-core.cjs
           node --check PWA_PATCH/race-profile-core.js
           node PWA_PATCH/test-race-profile-core.cjs
+          node PWA_PATCH/test-profile-selector-integration.cjs
           python -m py_compile PWA_PATCH/build_keibalab_pwa.py
 
       - name: Build PWA v2.3
