@@ -5,7 +5,7 @@ const { buildPortfolios } = require("./selector-core.js");
 function fixture(withAssessments = true) {
   const roster = Array.from({ length: 18 }, (_, i) => String(i + 1));
   const scenarios = [
-    { name: "S1", prob: 30, desc: "slow", roles: { win: ["1"], second: ["2"], third: ["3"] } },
+    { name: "S1", prob: 30, desc: "slow", roles: { win: roster.slice(0, 6), second: roster.slice(6, 12), third: roster.slice(12, 18) } },
     { name: "S2", prob: 45, desc: "even", roles: { win: ["1"], second: ["2"], third: ["3"] } },
     { name: "S3", prob: 25, desc: "fast", roles: { win: ["1"], second: ["2"], third: ["3"] } }
   ];
