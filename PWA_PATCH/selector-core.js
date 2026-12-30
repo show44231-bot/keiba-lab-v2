@@ -119,9 +119,15 @@
         if (!Number.isFinite(score) || score < 0 || score > 100) {
           throw new Error(horse + "番のthird_place_survival_scoreは0〜100で指定してください");
         }
+        const profileAbility = row.profile_adjusted_ability_score == null ? null : Number(row.profile_adjusted_ability_score);
+        if (profileAbility !== null && (!Number.isFinite(profileAbility) || profileAbility < 0 || profileAbility > 100)) {
+          throw new Error(horse + "番の補正後能力スコアは0〜100で指定してください");
+        }
         assessmentMap.set(key, {
           horse_no: horse,
           third_place_survival_score: score,
+          profile_adjusted_ability_score: profileAbility,
+          profile_ability_coverage: Number(row.profile_ability_coverage) || 0,
           ability_rank: Number.isInteger(Number(row.ability_rank)) ? Number(row.ability_rank) : null,
           evidence_gaps: Array.isArray(row.evidence_gaps) ? row.evidence_gaps.map(String) : []
         });
@@ -272,6 +278,8 @@
         third_role_scenario_count: scenarios.filter((sc, i) =>
           roleRankScore(roleMaps[i].third, horse) > 0).length,
         third_place_survival_score: rounded(thirdScore, 2),
+        profile_adjusted_ability_score: (assessmentMap.get(key) || {}).profile_adjusted_ability_score ?? null,
+        profile_ability_coverage: (assessmentMap.get(key) || {}).profile_ability_coverage || 0,
         third_place_score_source: assessmentMap.has(key)
           ? "STRUCTURED_HORSE_ASSESSMENT" : "SCENARIO_ROLE_PROXY",
         pair_candidate_count: roster.length - 1,
@@ -313,7 +321,7 @@
     }
 
     return {
-      selector_version: "v0.8.0-full-field",
+      selector_version: "v0.8.1-race-profile-aware",
       status: structuredCoverage === roster.length && unassigned.length === 0
         ? "FULL_FIELD_COMPLETE" : "FULL_FIELD_WITH_EVIDENCE_GAPS",
       scenario_probabilities_pct: Object.fromEntries(scenarios.map(sc => [sc.name, sc.prob])),
