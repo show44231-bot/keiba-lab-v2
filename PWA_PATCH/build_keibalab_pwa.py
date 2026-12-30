@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import tempfile, zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "KeibaLab_V2_2_iPhone.zip"
+OUTPUT = ROOT / "KeibaLab_V2_3_iPhone.zip"
+CORE = ROOT / "PWA_PATCH" / "selector-core.js"
+APP = "keiba_lab_v2"
+
+def replace_function(source, start_marker, end_marker, replacement):
+    positions = [i for i in range(len(source)) if source.startswith(start_marker, i)]
+    if len(positions) != 1:
+        raise RuntimeError(f"Expected one {start_marker!r}; found {len(positions)}")
+    start = positions[0]
+    end = source.find(end_marker, start + len(start_marker))
+    if end < 0:
+        raise RuntimeError(f"Missing {end_marker!r}")
+    return source[:start] + replacement + source[end:]
+
+GENERATE = r"""function generatePortfolios(){
+try{
+const roster=splitList('roster'),top5=splitList('top5'),top8=splitList('top8');
+const scenarios=[1,2,3].map((n)=>({
+name:['スロー・前残り','平均・位置取り維持','ハイペース・差し'][n-1],
+prob:Number($('p'+n).value),desc:$('sc'+n).value,
+roles:{win:splitList('s'+n+'w'),second:splitList('s'+n+'s'),third:splitList('s'+n+'t')}
+}));
+const sameRace=String(window.KeibaLabHorseAssessmentRaceId||'')===String($('predRace').value||'');
+const horseAssessments=sameRace&&Array.isArray(window.KeibaLabHorseAssessments)?window.KeibaLabHorseAssessments:[];
+generated=KeibaLabSelector.buildPortfolios({roster,top5,top8,scenarios,horseAssessments});
+renderGenerated();
+}catch(e){alert(e.message)}
+}
+
+"""
+
+RENDER = r"""function renderGenerated(){
+if(!generated)return;
+const a=generated.candidate_audit;
+let auditHtml='';
+if(a){
+const runnerRows=a.per_runner.map(x=>{
+const selected=x.selected_ticket_count;
+return '<div class="listitem"><b>'+esc(x.horse_no)+'番</b> · '+(x.top8?'Top8内':'Top8外')+
+' · 第三着残存 '+Number(x.third_place_survival_score).toFixed(1)+'点 · ペア候補 '+x.pair_candidate_count+
+'件 · 三連複候補 '+x.trio_candidate_count+'件 · 採用 三連複'+selected.trio_15+
+'/三連単'+selected.trifecta_20+'/馬連'+selected.quinella_10+
+'<div class="meta">'+esc(x.disposition)+'：'+esc(x.disposition_reason)+'</div></div>';
+}).join('');
+auditHtml='<h3>全頭候補監査</h3><div class="notice">出走馬 '+a.runner_count+
+'頭。馬連 '+a.generated_pair_count+'/'+a.expected_pair_count+'件、三連複 '+
+a.generated_trio_count+'/'+a.expected_trio_count+'件、三連単順列 '+
+a.generated_trifecta_order_count+'/'+a.expected_trifecta_order_count+
+'件を全件生成。Top5/Top8による候補除外：なし。</div>'+
+'<details><summary>馬別の生成・選定状況（全'+a.per_runner.length+'頭）</summary>'+
+runnerRows+'</details>';
+}
+const trioRows=generated.trio_15.tickets.map(x=>'<div class="listitem">'+x.horses.join('-')+
+' <span class="meta">'+esc(x.basis)+' / '+x.support+'</span></div>').join('');
+const trifectaRows=generated.trifecta_20.tickets.map(x=>'<div class="listitem">'+x.order.join('→')+
+' <span class="meta">'+x.support+'</span></div>').join('');
+const quinellaRows=generated.quinella_10.tickets.map(x=>'<div class="listitem">'+x.horses.join('-')+
+' <span class="meta">'+x.support+'</span></div>').join('');
+$('generatedOutput').innerHTML='<div class="tagline"><span class="pill green">3券種生成完了</span>'+
+'<span class="pill gold">'+esc(generated.selector_version)+'</span></div>'+
+'<p class="small muted">支持値は校正済み確率ではありません。1点100円・合計'+
+generated.combined_total_stake_yen.toLocaleString()+'円。</p>'+
+'<h3>三連複 '+generated.trio_15.count+'点</h3>'+trioRows+
+'<h3>三連単 '+generated.trifecta_20.count+'点</h3>'+trifectaRows+
+'<h3>馬連 '+generated.quinella_10.count+'点</h3>'+quinellaRows+
+auditHtml+'<div class="notice">'+generated.warnings.map(esc).join('<br>')+'</div>';
+}
+
+"""
+
+IMPORT = r"""function importEvaluationPackage(e){
+const f=e.target.files?.[0];if(!f)return;
+const rd=new FileReader();
+rd.onload=()=>{
+try{
+const x=JSON.parse(rd.result);const v=x.evaluation_package||x;
+if(v.app!=='KeibaLabEvaluation'||![1,2].includes(v.schema)||!Array.isArray(v.top5)||!Array.isArray(v.top8)||!Array.isArray(v.scenarios)||v.scenarios.length!==3)throw Error('形式が違います');
+if(String(v.race_id)!==String($('predRace').value))throw Error('対象レースIDが現在の選択と一致しません');
+if(v.top5.length!==5||v.top8.length!==8)throw Error('Top5は5頭、Top8は8頭必要です');
+const ids=new Set(splitList('roster'));
+if(ids.size&&[...v.top8,...v.top5].some(h=>!ids.has(String(h))))throw Error('Top5/Top8に出走馬一覧外の馬番があります');
+const sum=v.scenarios.reduce((a,z)=>a+Number(z.probability_pct),0);
+if(Math.abs(sum-100)>.01)throw Error('3シナリオの確率合計が100%ではありません');
+let assessments=[];
+if(v.schema===2){
+if(!ids.size||!Array.isArray(v.horse_assessments)||v.horse_assessments.length!==ids.size)throw Error('schema 2は出走馬全頭分のhorse_assessmentsが必要です');
+const seen=new Set();
+for(const row of v.horse_assessments){
+const no=String(row?.horse_no??'').trim(),score=Number(row?.third_place_survival_score);
+if(!ids.has(no)||seen.has(no))throw Error('horse_assessmentsに出走馬一覧外または重複した馬番があります：'+no);
+if(!Number.isFinite(score)||score<0||score>100)throw Error(no+'番のthird_place_survival_scoreは0〜100で指定してください');
+seen.add(no);
+}
+if(seen.size!==ids.size||[...ids].some(no=>!seen.has(no)))throw Error('horse_assessmentsの馬番が出走馬一覧と一致しません');
+assessments=v.horse_assessments;
+}
+window.KeibaLabHorseAssessments=assessments;
+window.KeibaLabHorseAssessmentRaceId=String(v.race_id);
+$('ratings').value=v.ratings_text||'';$('top5').value=v.top5.join(',');$('top8').value=v.top8.join(',');
+$('longshot').value=v.longshot_text||'';
+v.scenarios.forEach((sc,i)=>{const n=i+1;$('p'+n).value=sc.probability_pct;$('sc'+n).value=sc.description||sc.name||'';
+$('s'+n+'w').value=(sc.roles?.win||[]).join(',');$('s'+n+'s').value=(sc.roles?.second||[]).join(',');$('s'+n+'t').value=(sc.roles?.third||[]).join(',');});
+alert(v.schema===2?'全頭評価（第三着残存スコアを含む）を取り込みました。Top8外も候補照合します。':
+'評価JSONを取り込みました。schema 1は互換取込です。第三着残存の構造化全頭評価は未搭載のため監査で不足を表示します。');
+}catch(err){alert('取り込みできません：'+err.message)}
+e.target.value='';
+};
+rd.readAsText(f);
+}
+
+"""
+
+def main():
+    if not SOURCE.is_file() or not CORE.is_file():
+        raise FileNotFoundError("PWA source ZIP or selector core is missing")
+    with tempfile.TemporaryDirectory(prefix="keibalab-pwa-") as temp:
+        temp = Path(temp)
+        with zipfile.ZipFile(SOURCE) as z:
+            if z.testzip():
+                raise RuntimeError("Original PWA ZIP integrity check failed")
+            z.extractall(temp)
+        app = temp / APP
+        index_path = app / "index.html"
+        index = index_path.read_text(encoding="utf-8")
+        index = replace_function(index, "function generatePortfolios(){", "function renderGenerated", GENERATE)
+        index = replace_function(index, "function renderGenerated", "function freeze", RENDER)
+        index = replace_function(index, "function importEvaluationPackage", "async function boot", IMPORT)
+        if index.count("<script>") != 1:
+            raise RuntimeError("Expected exactly one inline app script")
+        index = index.replace("<script>", '<script src="./selector-core.js"></script><script>', 1)
+        index = index.replace("先にv0.7-draftで3券種の買い目を生成してください", "先に全頭候補生成を実行してください")
+        if "KeibaLabSelector.buildPortfolios" not in index or "candidate_audit" not in index:
+            raise RuntimeError("Full-field selector did not get wired into the app")
+        index_path.write_text(index, encoding="utf-8")
+        (app / "selector-core.js").write_bytes(CORE.read_bytes())
+        (app / "sw.js").write_text(
+            "const CACHE='keiba-lab-v2-3-full-field';"
+            "self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./selector-core.js']))));"
+            "self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));"
+            "self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(x=>{const cp=x.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return x}).catch(()=>caches.match('./index.html'))))});",
+            encoding="utf-8")
+        manifest = (app / "manifest.webmanifest").read_text(encoding="utf-8")
+        (app / "manifest.webmanifest").write_text(manifest.replace("競馬ラボ V2.2", "競馬ラボ V2.3"), encoding="utf-8")
+        readme_path = app / "README.md"
+        readme = readme_path.read_text(encoding="utf-8").replace("競馬ラボ V2.2", "競馬ラボ V2.3")
+        readme = readme.replace("v0.7-draft選定器のJS移植による三連複15点・三連単20点・馬連10点生成",
+            "v0.8.0-full-field選定器による三連複15点・三連単20点・馬連10点生成（全出走馬の全組み合わせを先に生成）")
+        readme += """
+ 
+## V2.3 全頭候補生成の修正
+- Top5/Top8は能力順位・同点解消にのみ使用し、候補生成の足切りには使用しない。
+- N頭の馬連はN×(N-1)/2、三連複はN×(N-1)×(N-2)/6、三連単順列はN×(N-1)×(N-2)を全件生成してから選ぶ。
+- 全馬連ペア・全三連複組み合わせの採否・支持値と、全馬の第三着残存スコア・候補数・選外理由を記録する。
+- KeibaLabEvaluation schema 2は全出走馬分のhorse_assessmentsとthird_place_survival_score（0〜100の相対評価スコア）を必要とする。的中確率ではない。
+- schema 1は後方互換で取り込めるが、構造化全頭評価は不足として監査に表示する。
+- サービスワーカーのキャッシュキーを更新し、selector-core.jsをオフラインキャッシュ対象に追加。
+- 回帰テスト：node PWA_PATCH/test-selector-core.cjs
+"""
+        readme_path.write_text(readme, encoding="utf-8")
+        if OUTPUT.exists():
+            OUTPUT.unlink()
+        with zipfile.ZipFile(OUTPUT, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as out:
+            for path in sorted(app.rglob("*")):
+                if path.is_file():
+                    out.write(path, Path(APP) / path.relative_to(app))
+    with zipfile.ZipFile(OUTPUT) as z:
+        bad = z.testzip()
+        required = {f"{APP}/index.html", f"{APP}/selector-core.js", f"{APP}/sw.js",
+                    f"{APP}/manifest.webmanifest", f"{APP}/README.md"}
+        missing = required - set(z.namelist())
+        if bad or missing:
+            raise RuntimeError(f"New ZIP validation failed: bad={bad}, missing={missing}")
+    print(f"PASS: built {OUTPUT.name} ({OUTPUT.stat().st_size:,} bytes)")
+
+if __name__ == "__main__":
+    main()
