@@ -46,7 +46,7 @@ if(a){
 const runnerRows=a.per_runner.map(x=>{
 const selected=x.selected_ticket_count;
 return '<div class="listitem"><b>'+esc(x.horse_no)+'番</b> · '+(x.top8?'Top8内':'Top8外')+
-' · 第三着残存 '+Number(x.third_place_survival_score).toFixed(1)+'点 · ペア候補 '+x.pair_candidate_count+
+' · 第三着残存 '+Number(x.third_place_survival_score).toFixed(1)+'点 · 補正A〜H '+(x.profile_adjusted_ability_score==null?'未算出':Number(x.profile_adjusted_ability_score).toFixed(1))+'点 · ペア候補 '+x.pair_candidate_count+
 '件 · 三連複候補 '+x.trio_candidate_count+'件 · 採用 三連複'+selected.trio_15+
 '/三連単'+selected.trifecta_20+'/馬連'+selected.quinella_10+
 '<div class="meta">'+esc(x.disposition)+'：'+esc(x.disposition_reason)+'</div></div>';
@@ -170,7 +170,8 @@ def main():
 - KeibaLabEvaluation schema 2は全出走馬分のhorse_assessmentsとthird_place_survival_score（0〜100の相対評価スコア）を必要とする。的中確率ではない。
 - schema 1は後方互換で取り込めるが、構造化全頭評価は不足として監査に表示する。
 - サービスワーカーのキャッシュキーを更新し、selector-core.jsをオフラインキャッシュ対象に追加。
-- 回帰テスト：node PWA_PATCH/test-selector-core.cjs
+- 回帰テスト：node PWA_PATCH/test-selector-core.cjs、node PWA_PATCH/test-race-profile-core.cjs、node PWA_PATCH/test-profile-selector-integration.cjs
+- 重賞別プロファイル：標準／中山金杯／京都金杯。選択状態は端末内に保存し、評価コンテキストJSONにも選択プロファイルとA〜H重みを添付する。
 """
         readme_path.write_text(readme, encoding="utf-8")
         if OUTPUT.exists():
