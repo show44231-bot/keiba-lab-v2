@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "KeibaLab_V2_2_iPhone.zip"
 OUTPUT = ROOT / "KeibaLab_V2_3_iPhone.zip"
 CORE = ROOT / "PWA_PATCH" / "selector-core.js"
+PROFILE = ROOT / "PWA_PATCH" / "race-profile-core.js"
 APP = "keiba_lab_v2"
 
 def replace_function(source, start_marker, end_marker, replacement):
@@ -30,7 +31,7 @@ const sameRace=String(window.KeibaLabHorseAssessmentRaceId||'')===String($('pred
 const horseAssessments=sameRace&&Array.isArray(window.KeibaLabHorseAssessments)?window.KeibaLabHorseAssessments:[];
 const profileId=document.getElementById('keibaRaceProfile')?.value||'standard';
 const profileInput=KeibaLabRaceProfiles.apply({roster,top5,top8,scenarios,horseAssessments},profileId);
-generated=KeibaLabSelector.buildPortfolios(profileInput);\ngenerated.profile_id=profileInput.profile_id;generated.profile_label=profileInput.profile_label;
+generated=KeibaLabSelector.buildPortfolios(profileInput);generated.profile_id=profileInput.profile_id;generated.profile_label=profileInput.profile_label;
 renderGenerated();
 }catch(e){alert(e.message)}
 }
@@ -119,7 +120,7 @@ rd.readAsText(f);
 """
 
 def main():
-    if not SOURCE.is_file() or not CORE.is_file():
+    if not SOURCE.is_file() or not CORE.is_file() or not PROFILE.is_file():
         raise FileNotFoundError("PWA source ZIP or selector core is missing")
     with tempfile.TemporaryDirectory(prefix="keibalab-pwa-") as temp:
         temp = Path(temp)
@@ -133,16 +134,23 @@ def main():
         index = replace_function(index, "function generatePortfolios(){", "function renderGenerated", GENERATE)
         index = replace_function(index, "function renderGenerated", "function freeze", RENDER)
         index = replace_function(index, "function importEvaluationPackage", "async function boot", IMPORT)
+        index = index.replace("function exportEvaluationContext(){const rid=$('predRace').value;",
+            "function exportEvaluationContext(){const profileId=document.getElementById('keibaRaceProfile')?.value||'standard';const rid=$('predRace').value;")
+        index = index.replace("};download(new Blob([JSON.stringify(pack,null,2)]",
+            "};const profile=KeibaLabRaceProfiles.get(profileId);pack.schema=2;pack.race_profile={id:profile.id,label:profile.label,a_h_weights:profile.a_h_weights,scenario_multipliers:profile.scenario_multipliers,third_place_multiplier:profile.third_place_multiplier,notes:profile.notes,provisional:true};pack.instructions.task+=' race_profileのA〜H重みを使い、全頭のA〜H個別点（各0〜100またはnull）と補正後能力順位を作る。欠損を埋めない。人気・オッズは能力評価と分離する。';pack.instructions.required.push('horse_assessments全頭分','A〜H個別点と補正後能力順位');pack.instructions.output_contract.schema=2;pack.instructions.output_contract.horse_assessments=horses.map(h=>({horse_no:String(h['馬番']),ability_rank:null,a_h_scores:{A:null,B:null,C:null,D:null,E:null,F:null,G:null,H:null},third_place_survival_score:null,evidence_gaps:['確認できない項目を記録']}));download(new Blob([JSON.stringify(pack,null,2)]")
+        index = index.replace("'keiba-ai-evaluation-context-'+String(rid)+'.json')}",
+            "'keiba-ai-evaluation-context-'+String(rid)+'-'+profile.id+'.json')}")
         if index.count("<script>") != 1:
             raise RuntimeError("Expected exactly one inline app script")
-        index = index.replace("<script>", '<script src="./selector-core.js"></script><script>', 1)
+        index = index.replace("<script>", '<script src="./selector-core.js"></script><script src="./race-profile-core.js"></script><script>', 1)
         index = index.replace("先にv0.7-draftで3券種の買い目を生成してください", "先に全頭候補生成を実行してください")
         if "KeibaLabSelector.buildPortfolios" not in index or "candidate_audit" not in index:
             raise RuntimeError("Full-field selector did not get wired into the app")
         index_path.write_text(index, encoding="utf-8")
         (app / "selector-core.js").write_bytes(CORE.read_bytes())
+        (app / "race-profile-core.js").write_bytes(PROFILE.read_bytes())
         (app / "sw.js").write_text(
-            "const CACHE='keiba-lab-v2-3-full-field';"
+            "const CACHE='keiba-lab-v2-3-race-profiles';"
             "self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./selector-core.js','./race-profile-core.js']))));"
             "self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));"
             "self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(x=>{const cp=x.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return x}).catch(()=>caches.match('./index.html'))))});",
