@@ -4,6 +4,8 @@ const P=require("./race-profile-core.js");
 assert.equal(P.get("standard").id,"standard");
 assert.equal(P.get("nakayama_kimpai").a_h_weights.D,1.25);
 assert.equal(P.get("kyoto_kimpai").a_h_weights.E,1.2);
+assert.ok(P.get("nakayama_kimpai").observed_patterns.some(x=>x.includes("27.5%")));
+assert.ok(P.get("kyoto_kimpai").observed_patterns.some(x=>x.includes("2025年は中京開催")));
 const scores={A:70,B:60,C:80,D:90,E:50,F:60,G:70,H:80};
 const input={scenarios:[{prob:30,roles:{win:["1","2"],second:["2","1"],third:["1","2"]}},{prob:40,roles:{win:["1","2"],second:["2","1"],third:["1","2"]}},{prob:30,roles:{win:["1","2"],second:["2","1"],third:["1","2"]}}],horseAssessments:[
 {horse_no:"1",third_place_survival_score:50,a_h_scores:scores,evidence_gaps:[]},
