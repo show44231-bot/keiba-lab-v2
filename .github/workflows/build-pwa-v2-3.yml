@@ -1,13 +1,7 @@
 name: Build KeibaLab iPhone PWA v2.3
 
 on:
-  push:
-    branches:
-      - feat/third-place-survival-audit-2026-12-30
-    paths:
-      - "PWA_PATCH/**"
-      - "KeibaLab_V2_2_iPhone.zip"
-      - ".github/workflows/build-pwa-v2-3.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
