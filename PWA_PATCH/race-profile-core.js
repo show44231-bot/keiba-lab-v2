@@ -3,8 +3,23 @@
 const BASE={id:"standard",label:"標準",a_h_weights:{A:1,B:1,C:1,D:1,E:1,F:1,G:1,H:1},scenario_multipliers:[1,1,1],third_place_multiplier:1,notes:"共通設定。追加補正なし。"};
 const PROFILES={
 standard:BASE,
-nakayama_kimpai:{id:"nakayama_kimpai",label:"中山金杯",a_h_weights:{A:1,B:1.05,C:1.2,D:1.25,E:0.95,F:1,G:1,H:1.05},scenario_multipliers:[1.08,1.12,0.92],third_place_multiplier:1.15,notes:"小回り・コーナー位置・急坂・持続力を重視。C（コース適性）・D（位置取り）を強める。"},
-kyoto_kimpai:{id:"kyoto_kimpai",label:"京都金杯",a_h_weights:{A:1,B:1.1,C:1.2,D:1.05,E:1.2,F:1,G:1,H:1},scenario_multipliers:[0.92,1.08,1.12],third_place_multiplier:1.2,notes:"外回りマイルの距離適性・加速力・末脚持続を重視。B（近走）・C（コース適性）・E（末脚）を強める。"}
+nakayama_kimpai:{id:"nakayama_kimpai",label:"中山金杯",a_h_weights:{A:1,B:1.05,C:1.2,D:1.25,E:0.95,F:1,G:1,H:1.05},scenario_multipliers:[1.08,1.12,0.92],third_place_multiplier:1.15,notes:"小回り・コーナー位置・急坂・持続力を重視。C（コース適性）・D（位置取り）を強める。",
+observed_patterns:[
+"JRA過去10年：1番人気の3着内率60%。",
+"6〜9番人気は2着が7回、3着内率27.5%。勝ち馬の9/10は5番人気以内。",
+"10番人気以下は3着3回。勝ち切り・2着の実績はなく、人気薄は基本的に3着候補監査で扱う。",
+"4〜6歳が3着以内30頭中26頭。7歳以上は一律消しにせず、上位人気・重賞実績を確認する。",
+"前走クラスは幅広く、3勝クラス勝ち上がり直後も軽視しない。",
+"コース：中山内回り2000m。序盤の坂、短い直線と急坂、小回りでの器用さ、向正面からの早め進出を重視。"
+]},
+kyoto_kimpai:{id:"kyoto_kimpai",label:"京都金杯",a_h_weights:{A:1,B:1.1,C:1.2,D:1.05,E:1.2,F:1,G:1,H:1},scenario_multipliers:[0.92,1.08,1.12],third_place_multiplier:1.2,notes:"外回りマイルの距離適性・加速力・末脚持続を重視。B（近走）・C（コース適性）・E（末脚）を強める。",
+observed_patterns:[
+"JRA過去10年：勝ち馬は1〜12番人気。10番人気以下も3着内6頭（1-1-4-70）。",
+"前走3着馬の3着内率44.4%。前走6〜9着も22.0%。着順だけで切らず、敗因と相手関係を確認する。",
+"57.5kg以上の3着内率26.9%。重ハンデは実績馬の能力評価とセットで見る。",
+"重要な開催場補正：2025年は中京開催。京都開催年のコース適性分析と、京都金杯というレース名の過去統計を混同しない。",
+"京都外回り1600mは3角の上りから下りで早めに加速。瞬発力だけでなく、長く脚を使える持続力とマイル超の距離対応を重視。"
+]}
 };
 function get(id){return PROFILES[id]||BASE;}
 function weightedScore(scores,weights){
