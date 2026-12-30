@@ -13,6 +13,8 @@ function fixture(withAssessments = true) {
     horse_no,
     ability_rank: Number(horse_no),
     third_place_survival_score: horse_no === "15" ? 98 : 10,
+    profile_adjusted_ability_score: Number(horse_no) * 4,
+    profile_ability_coverage: 8,
     evidence_gaps: []
   })) : [];
   return {
@@ -26,7 +28,7 @@ function fixture(withAssessments = true) {
 
 const result = buildPortfolios(fixture(true));
 const audit = result.candidate_audit;
-assert.equal(result.selector_version, "v0.8.0-full-field");
+assert.equal(result.selector_version, "v0.8.1-race-profile-aware");
 assert.equal(result.status, "FULL_FIELD_COMPLETE");
 assert.equal(audit.runner_count, 18);
 assert.equal(audit.expected_pair_count, 153);
@@ -49,6 +51,7 @@ assert.equal(horse15.pair_candidate_count, 17);
 assert.equal(horse15.trio_candidate_count, 136);
 assert.equal(horse15.trifecta_candidate_count, 816);
 assert.equal(horse15.third_place_survival_score, 98);
+assert.equal(horse15.profile_adjusted_ability_score, 60);
 assert.equal(horse15.third_place_score_source, "STRUCTURED_HORSE_ASSESSMENT");
 assert.ok(audit.trio_records.some(x => x.horses.includes("15")),
   "every runner must have generated trio candidates, regardless of Top8");
