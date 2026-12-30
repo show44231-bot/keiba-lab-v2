@@ -28,7 +28,7 @@ roles:{win:splitList('s'+n+'w'),second:splitList('s'+n+'s'),third:splitList('s'+
 }));
 const sameRace=String(window.KeibaLabHorseAssessmentRaceId||'')===String($('predRace').value||'');
 const horseAssessments=sameRace&&Array.isArray(window.KeibaLabHorseAssessments)?window.KeibaLabHorseAssessments:[];
-generated=KeibaLabSelector.buildPortfolios({roster,top5,top8,scenarios,horseAssessments});
+const profileId=document.getElementById('keibaRaceProfile')?.value||'standard';\nconst profileInput=KeibaLabRaceProfiles.apply({roster,top5,top8,scenarios,horseAssessments},profileId);\ngenerated=KeibaLabSelector.buildPortfolios(profileInput);\ngenerated.profile_id=profileInput.profile_id;generated.profile_label=profileInput.profile_label;
 renderGenerated();
 }catch(e){alert(e.message)}
 }
@@ -141,7 +141,7 @@ def main():
         (app / "selector-core.js").write_bytes(CORE.read_bytes())
         (app / "sw.js").write_text(
             "const CACHE='keiba-lab-v2-3-full-field';"
-            "self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./selector-core.js']))));"
+            "self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./selector-core.js','./race-profile-core.js']))));"
             "self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));"
             "self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(x=>{const cp=x.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return x}).catch(()=>caches.match('./index.html'))))});",
             encoding="utf-8")
@@ -171,7 +171,7 @@ def main():
                     out.write(path, Path(APP) / path.relative_to(app))
     with zipfile.ZipFile(OUTPUT) as z:
         bad = z.testzip()
-        required = {f"{APP}/index.html", f"{APP}/selector-core.js", f"{APP}/sw.js",
+        required = {f"{APP}/index.html", f"{APP}/selector-core.js", f"{APP}/race-profile-core.js", f"{APP}/sw.js",
                     f"{APP}/manifest.webmanifest", f"{APP}/README.md"}
         missing = required - set(z.namelist())
         if bad or missing:
