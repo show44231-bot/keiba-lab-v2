@@ -37,8 +37,10 @@ assert.equal(audit.expected_trifecta_order_count, 4896);
 assert.equal(audit.generated_trifecta_order_count, 4896);
 assert.equal(audit.pair_records.length, 153);
 assert.equal(audit.trio_records.length, 816);
+assert.equal(audit.trifecta_records.length, 4896);
 assert.equal(new Set(audit.pair_records.map(x => x.candidate_id)).size, 153);
 assert.equal(new Set(audit.trio_records.map(x => x.candidate_id)).size, 816);
+assert.equal(new Set(audit.trifecta_records.map(x => x.candidate_id)).size, 4896);
 
 const horse15 = audit.per_runner.find(x => x.horse_no === "15");
 assert.ok(horse15, "runner 15 must remain in the full-field audit");
