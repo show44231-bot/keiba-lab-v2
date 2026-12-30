@@ -62,7 +62,7 @@ const trifectaRows=generated.trifecta_20.tickets.map(x=>'<div class="listitem">'
 ' <span class="meta">'+x.support+'</span></div>').join('');
 const quinellaRows=generated.quinella_10.tickets.map(x=>'<div class="listitem">'+x.horses.join('-')+
 ' <span class="meta">'+x.support+'</span></div>').join('');
-$('generatedOutput').innerHTML='<div class="tagline"><span class="pill green">3券種生成完了</span>'+
+$('generatedOutput').innerHTML='<div class="tagline"><span class="pill green">3券種生成完了</span><span class="pill gold">'+esc(generated.profile_label||'標準')+'</span>'+
 '<span class="pill gold">'+esc(generated.selector_version)+'</span></div>'+
 '<p class="small muted">支持値は校正済み確率ではありません。1点100円・合計'+
 generated.combined_total_stake_yen.toLocaleString()+'円。</p>'+
