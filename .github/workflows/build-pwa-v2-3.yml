@@ -35,6 +35,8 @@ jobs:
         run: |
           node --check PWA_PATCH/selector-core.js
           node PWA_PATCH/test-selector-core.cjs
+          node --check PWA_PATCH/race-profile-core.js
+          node PWA_PATCH/test-race-profile-core.cjs
           python -m py_compile PWA_PATCH/build_keibalab_pwa.py
 
       - name: Build PWA v2.3
@@ -53,10 +55,13 @@ jobs:
               app = "keiba_lab_v2/"
               assert app + "index.html" in files
               assert app + "selector-core.js" in files
+              assert app + "race-profile-core.js" in files
               assert app + "sw.js" in files
               html = z.read(app + "index.html").decode("utf-8")
               assert "KeibaLabSelector.buildPortfolios" in html
               assert "全頭候補監査" in html
+              assert "keibaRaceProfile" in html
+              assert "KeibaLabRaceProfiles.apply" in html
               script = re.search(r"<script>(.*?)</script>", html, re.S)
               assert script
               Path("/tmp/keibalab-inline.js").write_text(script.group(1), encoding="utf-8")
