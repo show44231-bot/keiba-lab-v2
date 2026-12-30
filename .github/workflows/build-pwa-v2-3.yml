@@ -1,0 +1,77 @@
+name: Build KeibaLab iPhone PWA v2.3
+
+on:
+  push:
+    branches:
+      - feat/third-place-survival-audit-2026-12-30
+    paths:
+      - "PWA_PATCH/**"
+      - "KeibaLab_V2_2_iPhone.zip"
+      - ".github/workflows/build-pwa-v2-3.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/third-place-survival-audit-2026-12-30
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Test full-field selector
+        run: |
+          node --check PWA_PATCH/selector-core.js
+          node PWA_PATCH/test-selector-core.cjs
+          python -m py_compile PWA_PATCH/build_keibalab_pwa.py
+
+      - name: Build PWA v2.3
+        run: python PWA_PATCH/build_keibalab_pwa.py
+
+      - name: Verify built bundle
+        run: |
+          python - <<'PY'
+          import re
+          import zipfile
+          from pathlib import Path
+          path = Path("KeibaLab_V2_3_iPhone.zip")
+          with zipfile.ZipFile(path) as z:
+              assert z.testzip() is None
+              files = set(z.namelist())
+              app = "keiba_lab_v2/"
+              assert app + "index.html" in files
+              assert app + "selector-core.js" in files
+              assert app + "sw.js" in files
+              html = z.read(app + "index.html").decode("utf-8")
+              assert "KeibaLabSelector.buildPortfolios" in html
+              assert "全頭候補監査" in html
+              script = re.search(r"<script>(.*?)</script>", html, re.S)
+              assert script
+              Path("/tmp/keibalab-inline.js").write_text(script.group(1), encoding="utf-8")
+          print(f"Verified {path} ({path.stat().st_size} bytes)")
+          PY
+          node --check /tmp/keibalab-inline.js
+
+      - name: Commit versioned PWA bundle
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add KeibaLab_V2_3_iPhone.zip
+          if git diff --cached --quiet; then
+            echo "Bundle is already current."
+          else
+            git commit -m "build: publish KeibaLab iPhone PWA v2.3 full-field selector"
+            git push origin HEAD:feat/third-place-survival-audit-2026-12-30
+          fi
