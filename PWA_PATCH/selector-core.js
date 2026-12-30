@@ -248,6 +248,14 @@
       disposition: selectedTrioKeys.has(row.horses.map(normalizeHorse).sort().join("|"))
         ? "SELECTED" : "GENERATED_NOT_SELECTED"
     }));
+
+    const trifectaRecords = allTrifectas.map(row => ({
+      candidate_id: "F:" + row.order.map(normalizeHorse).join("-"),
+      order: row.order,
+      support: row.support,
+      disposition: selectedTrifectaKeys.has(row.order.map(normalizeHorse).join("|"))
+        ? "SELECTED" : "GENERATED_NOT_SELECTED"
+    }));
     const perRunner = roster.map(horse => {
       const key = normalizeHorse(horse);
       const pairCount = quinellaTickets.filter(row => row.horses.some(x => normalizeHorse(x) === key)).length;
@@ -336,6 +344,7 @@
         generated_trifecta_order_count: allTrifectas.length,
         pair_records: pairRecords,
         trio_records: trioRecords,
+        trifecta_records: trifectaRecords,
         per_runner: perRunner,
         filter_trace: [
           { stage: "RUNNER_UNIVERSE", input_count: roster.length, output_count: roster.length, rejected_count: 0 },
