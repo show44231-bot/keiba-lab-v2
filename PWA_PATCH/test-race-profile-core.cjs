@@ -1,0 +1,16 @@
+"use strict";
+const assert=require("node:assert/strict");
+const P=require("./race-profile-core.js");
+assert.equal(P.get("standard").id,"standard");
+assert.equal(P.get("nakayama_kimpai").a_h_weights.D,1.25);
+assert.equal(P.get("kyoto_kimpai").a_h_weights.E,1.2);
+const input={scenarios:[{prob:30},{prob:40},{prob:30}],horseAssessments:[{horse_no:"1",third_place_survival_score:5}]};
+const n=P.apply(input,"nakayama_kimpai");
+assert.equal(n.profile_id,"nakayama_kimpai");
+assert.equal(n.scenarios.reduce((s,x)=>s+x.prob,0),100);
+assert.ok(n.scenarios[0].prob>n.scenarios[2].prob);
+assert.equal(n.horseAssessments[0].third_place_survival_score,12);
+const k=P.apply(input,"kyoto_kimpai");
+assert.equal(k.profile_id,"kyoto_kimpai");
+assert.equal(P.apply(input,"unknown").profile_id,"standard");
+console.log("PASS: standard/Nakayama/Kyoto profile selection, scenario adjustment, third-place floor, fallback");
