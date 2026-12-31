@@ -16,6 +16,29 @@ Both profiles used the same 14-runner roster, three scenarios, role sets, and ru
 
 Both generated the full 14-runner universe: 91 quinella pairs, 364 trio combinations, and 2,184 ordered trifecta combinations.
 
+## Full-field pre-race A-H input (manual relative scores)
+
+These are the exact input scores sent into both profiles. They are not probabilities and were not fitted to the one-race result.
+
+| No. | Horse | A | B | C | D | E | F | G | H | TPS |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | ケイアイセナ | 78 | 79 | 84 | 88 | 76 | 78 | 82 | 65 | 70 |
+| 2 | アンゴラブラック | 88 | 89 | 92 | 86 | 82 | 85 | 86 | 87 | 82 |
+| 3 | カネラフィーナ | 84 | 87 | 88 | 81 | 84 | 90 | 80 | 83 | 78 |
+| 4 | ブランデーロック | 58 | 52 | 78 | 57 | 70 | 86 | 70 | 52 | 40 |
+| 5 | ピースワンデュック | 76 | 79 | 83 | 91 | 68 | 79 | 77 | 76 | 68 |
+| 6 | ニシノエージェント | 72 | 67 | 85 | 75 | 76 | 78 | 81 | 58 | 42 |
+| 7 | ウエストナウ | 78 | 76 | 76 | 69 | 78 | 77 | 77 | 69 | 55 |
+| 8 | グランディア | 81 | 80 | 90 | 76 | 86 | 61 | 83 | 76 | 78 |
+| 9 | マイネルオーシャン | 74 | 86 | 87 | 86 | 82 | 81 | 70 | 77 | 66 |
+| 10 | リフレーミング | 82 | 55 | 83 | 50 | 84 | 76 | 74 | 53 | 40 |
+| 11 | カラマティアノス | 86 | 76 | 82 | 76 | 88 | 77 | 86 | 71 | 70 |
+| 12 | マイネルモーント | 81 | 75 | 89 | 79 | 77 | 74 | 78 | 79 | 72 |
+| 13 | シリウスコルト | 84 | 76 | 84 | 83 | 80 | 86 | 78 | 72 | 62 |
+| 14 | リカンカブール | 80 | 71 | 91 | 85 | 77 | 72 | 77 | 65 | 60 |
+
+TPS is a 0–100 qualitative survival score, not a calibrated probability. Every runner carries evidence-gap notes: the main common gap is race-video confirmation of traffic handling/boxed-in resistance and path finding. Extra individual gaps include #6's long layoff, #10's prior race stop reason, and #12's uncertain physical stiffness.
+
 ## Ability rankings
 
 Standard top 8: 2, 3, 9, 13, 11, 8, 12, 1.
