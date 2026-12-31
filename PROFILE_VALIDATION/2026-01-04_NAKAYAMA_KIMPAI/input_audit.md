@@ -1,46 +1,42 @@
-# 2026 Nakayama Kimpai — profile validation preflight
+# 2026 Nakayama Kimpai — profile validation preflight (updated)
 
-Status: BLOCKED / PREDICTION NOT RUN
+Status: PRE-RACE INPUT RECOVERED FOR SEPARATE PROFILE VALIDATION; NOT A FORMAL R-SERIES REPLAY
 Race: 2026-01-04 Nakayama 11R, 75th Nikkan Sports Sho Nakayama Kimpai, turf 2000m right, B course, good, 14 runners.
 Profile target: nakayama_kimpai (provisional).
 
 ## App master audit
 
-The current V2.3 embedded master (source version v6.218) has 84 race-ledger rows, 1,216 runner rows, 1,180 past-run rows and 706 workout rows. It does not contain a 2026-01-04 Nakayama Kimpai race-ledger row or a target 14-runner field.
+The V2.3 embedded master (source version v6.218) does not contain a 2026-01-04 Nakayama Kimpai race-ledger row or complete target field. An earlier exact-name scan found standalone prior rows for only a subset of runners. The formal app master was not silently modified or backfilled.
 
-Exact-name scan of the runner sheet found prior standalone runner rows for only a subset of the 14 runners:
-- Keiai Sena (one target event row)
-- Nishino Agent (one)
-- West Now (one, later 2026 record)
-- Grandia (one, later 2026 record)
-- Kalamatianos (one)
-- Meiner Moont (two)
-- Sirius Colt (two)
-- Ricancabur (two)
-No target runner row was found for Angola Black, Canela Fina, Brandy Rock, Peace One Duc, Meiner Ocean, or Reframing. The existing Past Runs rows are keyed to already-registered target race IDs; they do not provide a complete pre-race history for this Gold Cup field.
+For this validation only, a separate 14-runner input was reconstructed from public pre-off sources:
+- Complete pre-off racecard with each runner's five recent runs, weights, jockeys, and position/closing information.
+- All-runner training review published 2026-01-03 with final and one-week-out work and movement notes.
+- Three scenario descriptions and W/S/T role arrays.
+- A-H manual relative scores and third-place survival scores for all 14 runners.
 
-Consequently, exporting a 2026 Gold Cup evaluation context from the current app would omit or mis-key runners and their past runs. It would not be a valid full-field Replay input. No R number has been assigned because the existing Replay series state must not be overwritten or renumbered.
+This source recovery permits a code/profile comparison, but it does not turn the exercise into a formal Replay. No R number was assigned; formal Replay registry and series state were left unchanged.
 
-## Public-source availability
+## Remaining evidence gaps
 
-JRA official race page confirms race conditions and all 14 finishers, corner positions, lap splits and payouts:
-https://jra.jp/datafile/seiseki/replay/2026/001.html
+- Full stable/trainer comment coverage was not verified for all 14 runners.
+- Full video-level assessment of traffic resistance, being boxed in, gap-finding, contact response, and re-acceleration was not completed for all runners.
+- Workout details are drawn from a secondary all-runner review; JRA primary workout imagery was not independently frame-audited for every horse.
+- A-H and TPS values are manual relative assessments authored for this validation, not calibrated probabilities. Each remains provisional.
+- W/S/T third-place lists were intentionally broad (all 14 runners in each scenario), so the third-place role was not sufficiently discriminative. This is recorded as an input weakness, not corrected after seeing the result.
 
-Netkeiba's historical race card confirms the 14-runner entry list, jockeys, weights and contemporaneous scenario/position forecast:
-https://race.netkeiba.com/race/shutuba.html?race_id=202606010111
+## Pre-off sources
 
-A secondary all-runner workout review is available, published 2026-01-03, with final/one-week-out training figures and movement notes:
-https://umasiru.com/archives/17976
+1. Netkeiba pre-race historical card and five-run form: https://race.netkeiba.com/race/shutuba.html?race_id=202606010111
+2. Umasiru full-field workout review published 2026-01-03: https://umasiru.com/archives/17976
+3. Umanity pre-race course/pace analysis published 2026-01-03: https://umanity.jp/racedata/race_newsdet.php?nid=11885501
+4. Keibagrant racecard PDF: https://keibagrant.jp/pdf/2026/20260104/0611.pdf
 
-The JRA result page is for settlement only. Its post-race positions, finish order, popularity and payouts must remain in a sealed results section and not enter A-H, scenarios, W/S/T, ticket generation or Freeze.
+## Results boundary
 
-## Required before a valid profile comparison
+JRA official result and payout page: https://jra.jp/datafile/seiseki/replay/2026/001.html
 
-1. Add the exact target race and all 14 runners to a separate profile-validation input package (not to the formal R001 series).
-2. Attach per-runner pre-race form rows with race date, class, distance, surface, going, finishing position, pace/position, closing split, weight and source.
-3. Attach final and one-week-out training rows; stable/jockey comment status; course/distance/weight assessment; evidence-gap statuses.
-4. Construct A-H ratings only from pre-off information. Use null/SOURCE_GAP where source evidence cannot be retrieved.
-5. Apply the same frozen input, scenarios and runner assessments to Standard and Nakayama Kimpai profiles; compare ability ranks, W/S/T order, pair/trio generation and final shortlist.
-6. Only after the pre-race prediction and TicketFreeze are saved, release the JRA result page into a separate settlement section.
+The result was kept out of the A-H input and profile comparison. It is only used in the separate post-forecast settlement diagnostic in profile_validation_report.md.
 
-Until steps 1–4 are complete, do not report a hit-rate, P&L, profile lift or successful Replay. The profile regression tests only prove code-level switching; they do not prove historical predictive improvement.
+## Decision
+
+The profile validation is complete as a comparative code/input diagnostic, but it is not a completed Historical Replay. Do not report it as a formal R-series completion, calibrated ROI estimate, or proof of durable profile lift.
