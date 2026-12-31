@@ -11,7 +11,7 @@ const scenarios=[
 const horseAssessments=roster.map(no=>({horse_no:no,ability_rank:Number(no),third_place_survival_score:Number(no)*5,a_h_scores:{A:50,B:40,C:Number(no)*6,D:Number(no)*5,E:Number(no)*4,F:50,G:50,H:50},evidence_gaps:[]}));
 const input={roster,top5:["1","2","3","4","5"],top8:roster.slice(0,8),scenarios,horseAssessments};
 const standard=P.apply(input,"standard"),nakayama=P.apply(input,"nakayama_kimpai"),kyoto=P.apply(input,"kyoto_kimpai");
-assert.equal(standard.profile_id,"standard");assert.equal(nakayama.profile_id,"nakayama_kimpai");assert.equal(kyoto.profile_id,"kyoto_kimpai");
+assert.equal(standard.profile_id,"standard");assert.equal(nakayama.profile_id,"nakayama_kimpai");assert.equal(kyoto.profile_id,"kyoto_kimpai");assert.equal(nakayama.profile_rank_status,"RECALCULATED_FROM_FULL_A_H");assert.equal(kyoto.profile_rank_status,"RECALCULATED_FROM_FULL_A_H");assert.equal(nakayama.top5.length,5);assert.equal(nakayama.top8.length,8);
 assert.equal(nakayama.scenarios.reduce((n,x)=>n+x.prob,0),100);
 assert.equal(kyoto.scenarios.reduce((n,x)=>n+x.prob,0),100);
 assert.notDeepEqual(nakayama.scenarios.map(x=>x.prob),standard.scenarios.map(x=>x.prob));
