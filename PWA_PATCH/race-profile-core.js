@@ -44,6 +44,21 @@ return {...h,profile_adjusted_ability_score:weightedScore(h.a_h_scores,p.a_h_wei
 }): [];
 if(rows.length){
 out.horseAssessments=rows;
+const axes=["A","B","C","D","E","F","G","H"];
+const fullCoverage=Array.isArray(input.roster)&&rows.length===input.roster.length&&rows.every(h=>axes.every(k=>h.a_h_scores&&h.a_h_scores[k]!==null&&h.a_h_scores[k]!==undefined&&Number.isFinite(Number(h.a_h_scores[k]))));
+if(fullCoverage){
+const byHorse=new Map(rows.map(h=>[String(h.horse_no),h]));
+const ordered=input.roster.map(h=>byHorse.get(String(h))).sort((a,b)=>
+b.profile_adjusted_ability_score-a.profile_adjusted_ability_score||
+(Number(a.ability_rank)||999)-(Number(b.ability_rank)||999)||
+Number(a.horse_no)-Number(b.horse_no));
+out.profile_rank_status="RECALCULATED_FROM_FULL_A_H";
+out.profile_ability_ranking=ordered.map((h,i)=>({rank:i+1,horse_no:h.horse_no,score:h.profile_adjusted_ability_score}));
+out.top5=ordered.slice(0,5).map(h=>h.horse_no);
+out.top8=ordered.slice(0,8).map(h=>h.horse_no);
+}else{
+out.profile_rank_status="PRESERVED_INPUT_RANKING_SOURCE_GAP";
+}
 if(p.id!=="standard"){
 const rank=new Map(rows.filter(h=>Number.isFinite(h.profile_adjusted_ability_score)).map(h=>[String(h.horse_no),h.profile_adjusted_ability_score]));
 out.scenarios=(out.scenarios||input.scenarios||[]).map(sc=>({...sc,roles:Object.fromEntries(["win","second","third"].map(role=>{
