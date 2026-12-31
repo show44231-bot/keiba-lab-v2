@@ -89,7 +89,13 @@ For the current selector's generated lists:
 - Trifecta20: investment ¥2,000, return ¥0, P/L -¥2,000.
 - Combined three-list diagnostic: investment ¥4,500, return ¥2,590, P/L -¥1,910.
 
-A five-ticket quinella-only diagnostic using the first five candidates costs ¥500 per profile and contains 2-11 in both cases. It returns ¥2,590, P/L +¥2,090 for both profiles. This is a 100-yen unit diagnostic, not the user's ¥20,000 formal Replay allocation and not evidence of ROI lift.
+A five-ticket quinella-only diagnostic using the first five candidates costs ¥500 per profile and contains 2-11 in both cases. It returns ¥2,590, P/L +¥2,090 for both profiles.
+
+A separate *manual mirrored-wide diagnostic* using those same five pair combinations (not an app-generated wide portfolio, because the selector does not currently generate wide) would contain the two winning wide combinations 2-11 and 2-8. At ¥100 per row it invests ¥500, returns ¥760 + ¥530 = ¥1,290, and nets +¥790. Both profiles have the same two successful wide pairs in their top five, so this also shows no incremental lift. This is not a formal wide test.
+
+For scale only, equal ¥4,000 stakes on each of five quinella rows would mean ¥20,000 invested and ¥103,600 returned on the single 2-11 winner (P/L +¥83,600). This is a retrospective arithmetic scenario, not the frozen allocation of a formal Replay.
+
+These are 100-yen/unit selector diagnostics, not the user's formal five-mode ¥20,000 Replay allocation and not evidence of durable ROI lift.
 
 ## Decision
 
