@@ -205,7 +205,21 @@
         return sum + sc.prob / 100 *
           (Number(top2.has(normalizeHorse(ordered[0]))) + Number(top2.has(normalizeHorse(ordered[1])))) / 2;
       }, 0);
-      return { horses: ordered, support: rounded(base + 0.15 * top2Support) };
+      const wideScenarioSupport = scenarios.reduce((sum, sc, i) => {
+        const affinity = horse => Math.max(
+          roleRankScore(roleMaps[i].win, horse),
+          roleRankScore(roleMaps[i].second, horse),
+          roleRankScore(roleMaps[i].third, horse)
+        );
+        return sum + sc.prob / 100 * affinity(ordered[0]) * affinity(ordered[1]);
+      }, 0);
+      const wideSurvivalSupport = (thirdSurvivalScore(ordered[0]) + thirdSurvivalScore(ordered[1])) / 200;
+      return {
+        horses: ordered,
+        support: rounded(base + 0.15 * top2Support),
+        quinella_support: rounded(base + 0.15 * top2Support),
+        wide_support: rounded(wideScenarioSupport + 0.08 * wideSurvivalSupport)
+      };
     }).sort((a, b) => b.support - a.support || compareCombo(a.horses, b.horses));
 
     const allTrios = combinations(roster, 3).map(horses => {
@@ -236,6 +250,30 @@
     }));
     const trifectaTickets = allTrifectas.slice(0, 20);
     const quinellaTickets = allPairs.slice(0, 10);
+    const gold = /_kimpai$/.test(String(input.profile_id || ""));
+    const limit = Math.max(1, Math.min(8, Math.floor(Number(input.max_points || (gold ? 8 : 5)))));
+    const budget = Math.max(100, Math.floor(Number(input.budget_per_mode_yen || 20000) / 100) * 100);
+    const widePairs = allPairs.slice().sort((a,b) => b.wide_support-a.wide_support || compareCombo(a.horses,b.horses));
+    const take = (type,n) => {
+      const source = type === "quinella" ? allPairs : type === "wide" ? widePairs : type === "trio" ? allTrios : allTrifectas;
+      return source.slice(0,n).map(row => ({type,type_label:({quinella:"馬連",wide:"ワイド",trio:"三連複",trifecta:"三連単"})[type],horses:row.horses||null,order:row.order||null,support:type==="wide"?row.wide_support:row.support,candidate_id:type==="trifecta"?"F:"+row.order.map(normalizeHorse).join("-"):(type==="trio"?"T:":"P:")+row.horses.map(normalizeHorse).sort().join("-")}));
+    };
+    const makeMode = (id,label,parts) => {
+      let tickets=parts.flatMap(([type,n])=>take(type,n));
+      tickets=tickets.slice(0,limit);
+      const unit=Math.floor(budget/(tickets.length*100))*100;let remainder=budget-unit*tickets.length;
+      tickets=tickets.map(t=>{const extra=remainder>=100?100:0;remainder-=extra;return {...t,stake_yen:unit+extra};});
+      return {id,label,max_points:limit,count:tickets.length,budget_yen:budget,total_stake_yen:tickets.reduce((s,t)=>s+t.stake_yen,0),tickets};
+    };
+    const half=Math.ceil(limit/2),q=Math.floor(limit/4),third=Math.max(1,Math.floor(limit/4));
+    const ticketModes=[
+      makeMode("M1","馬連単独",[["quinella",limit]]),
+      makeMode("M2","ワイド単独",[["wide",limit]]),
+      makeMode("M3","馬連＋ワイド複合",[["quinella",half],["wide",limit-half]]),
+      makeMode("M4","三連複を含む複合",[["quinella",q],["wide",q],["trio",limit-2*q]]),
+      makeMode("M5","三連単を含む複合",[["quinella",1],["wide",1],["trio",third],["trifecta",limit-2-third]])
+    ];
+    const modeAudit={max_points_per_mode:limit,budget_per_mode_yen:budget,mode_count:5,combined_budget_yen:budget*5,combined_stake_yen:ticketModes.reduce((s,m)=>s+m.total_stake_yen,0),modes:ticketModes.map(m=>({id:m.id,label:m.label,count:m.count,total_stake_yen:m.total_stake_yen,counts_by_type:Object.fromEntries(["quinella","wide","trio","trifecta"].map(t=>[t,m.tickets.filter(x=>x.type===t).length]))}))};
     const selectedTrioKeys = new Set(trioTickets.map(row => row.horses.map(normalizeHorse).sort().join("|")));
     const selectedPairKeys = new Set(quinellaTickets.map(row => row.horses.map(normalizeHorse).sort().join("|")));
     const selectedTrifectaKeys = new Set(trifectaTickets.map(row => row.order.map(normalizeHorse).join("|")));
@@ -244,6 +282,8 @@
       candidate_id: "P:" + row.horses.map(normalizeHorse).sort().join("-"),
       horses: row.horses,
       support: row.support,
+      quinella_support: row.quinella_support,
+      wide_support: row.wide_support,
       disposition: selectedPairKeys.has(row.horses.map(normalizeHorse).sort().join("|"))
         ? "SELECTED" : "GENERATED_NOT_SELECTED"
     }));
@@ -321,7 +361,7 @@
     }
 
     return {
-      selector_version: "v0.8.1-race-profile-aware",
+      selector_version: "v0.9.0-five-ticket-modes",
       status: structuredCoverage === roster.length && unassigned.length === 0
         ? "FULL_FIELD_COMPLETE" : "FULL_FIELD_WITH_EVIDENCE_GAPS",
       scenario_probabilities_pct: Object.fromEntries(scenarios.map(sc => [sc.name, sc.prob])),
@@ -338,7 +378,11 @@
         count: 10, stake_per_ticket_yen: 100, total_stake_yen: 1000,
         tickets: quinellaTickets
       },
-      combined_total_stake_yen: 4500,
+      legacy_single_lists: { trio_15: trioTickets, trifecta_20: trifectaTickets, quinella_10: quinellaTickets },
+      ticket_modes: ticketModes,
+      ticket_mode_audit: modeAudit,
+      five_mode_total_stake_yen: modeAudit.combined_stake_yen,
+      combined_total_stake_yen: modeAudit.combined_stake_yen,
       candidate_audit: {
         runner_count: roster.length,
         candidate_universe: roster.slice(),
