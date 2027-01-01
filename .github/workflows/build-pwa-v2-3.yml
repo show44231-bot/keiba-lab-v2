@@ -36,6 +36,7 @@ jobs:
         run: |
           node --check PWA_PATCH/selector-core.js
           node PWA_PATCH/test-selector-core.cjs
+          node PWA_PATCH/test-five-ticket-modes.cjs
           node --check PWA_PATCH/race-profile-core.js
           node PWA_PATCH/test-race-profile-core.cjs
           node PWA_PATCH/test-profile-selector-integration.cjs
@@ -71,11 +72,27 @@ jobs:
           PY
           node --check /tmp/keibalab-inline.js
 
+      - name: Prepare static preview site for Vercel
+        run: |
+          python - <<'PY'
+          import shutil
+          import zipfile
+          from pathlib import Path
+          target = Path("preview-site")
+          if target.exists():
+              shutil.rmtree(target)
+          target.mkdir(parents=True)
+          with zipfile.ZipFile("KeibaLab_V2_3_iPhone.zip") as archive:
+              for name in ("index.html", "manifest.webmanifest", "selector-core.js", "race-profile-core.js", "sw.js"):
+                  (target / name).write_bytes(archive.read("keiba_lab_v2/" + name))
+          print("Prepared static preview site:", sorted(p.name for p in target.iterdir()))
+          PY
+
       - name: Commit versioned PWA bundle
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add KeibaLab_V2_3_iPhone.zip
+          git add KeibaLab_V2_3_iPhone.zip preview-site/
           if git diff --cached --quiet; then
             echo "Bundle is already current."
           else
