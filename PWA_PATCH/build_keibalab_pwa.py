@@ -159,6 +159,7 @@ def main():
         index = index.replace("入力内容と3券種45点を凍結保存します。", "5方式それぞれの買い目と配分を凍結保存します。")
         index = index.replace("v0.7-draftで3券種の買い目を生成", "5方式で買い目を生成")
         index = index.replace("v0.7-draft選定ロジックのJS移植版で生成します", "5方式の独立選定エンジンで生成します")
+        index = index.replace("RACING INTELLIGENCE WORKSPACE · V2.2", "RACING INTELLIGENCE WORKSPACE · V2.3")
         index = index.replace("function exportEvaluationContext(){const rid=$('predRace').value;",
             "function exportEvaluationContext(){const profileId=document.getElementById('keibaRaceProfile')?.value||'standard';const rid=$('predRace').value;")
         index = index.replace("};download(new Blob([JSON.stringify(pack,null,2)]",
@@ -175,7 +176,7 @@ def main():
         (app / "selector-core.js").write_bytes(CORE.read_bytes())
         (app / "race-profile-core.js").write_bytes(PROFILE.read_bytes())
         (app / "sw.js").write_text(
-            "const CACHE='keiba-lab-v2-3-race-profiles';"
+            "const CACHE='keiba-lab-v2-3-five-ticket-modes-2027-01';"
             "self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./selector-core.js','./race-profile-core.js']))));"
             "self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));"
             "self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(x=>{const cp=x.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return x}).catch(()=>caches.match('./index.html'))))});",
