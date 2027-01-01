@@ -72,12 +72,31 @@ $('generatedOutput').innerHTML='<div class="tagline"><span class="pill green">5�
 
 """
 
+PRED_LIST = r"""function renderPreds(){
+$('predList').innerHTML=state.preds.length?state.preds.map(p=>{
+const title=R.find(x=>x.race_id===p.raceId)?.['レース名']||p.raceName||p.raceId;
+const modes=p.portfolios?.ticket_modes||[];
+const modeHtml=modes.map(m=>{
+const rows=(m.tickets||[]).map(t=>{
+const combination=t.order?t.order.join('→'):(t.horses||[]).join('-');
+return '<div class="listitem"><b>'+esc(t.type_label||t.type)+'</b> '+esc(combination)+' <span class="meta">¥'+Number(t.stake_yen||0).toLocaleString()+'</span></div>';
+}).join('');
+return '<details><summary>'+esc(m.id)+'｜'+esc(m.label)+' '+esc(m.count)+'/'+esc(m.max_points)+'点 · ¥'+Number(m.total_stake_yen||0).toLocaleString()+'</summary>'+rows+'</details>';
+}).join('');
+return '<div class="listitem"><b>'+esc(title)+'</b><div class="meta">'+esc(p.created)+' · '+esc(p.version)+' · '+(p.exposed?'<span class="pill red">結果露出済み・回顧検証</span>':'<span class="pill gold">未露出申告・監査待ち</span>')+'</div><p class="small">Top5 '+esc(p.top5)+' / Top8 '+esc(p.top8)+'</p>'+(modeHtml||'<div class="meta">旧形式の保存データ</div>')+'</div>';
+}).join(''):'<div class="empty">凍結予想はまだありません。</div>';
+}
+
+"""
+
 IMPORT = r"""function importEvaluationPackage(e){
 const f=e.target.files?.[0];if(!f)return;
 const rd=new FileReader();
 rd.onload=()=>{
 try{
 const x=JSON.parse(rd.result);const v=x.evaluation_package||x;
+if(v.profile_id&&$('keibaRaceProfile')&&[...$('keibaRaceProfile').options].some(o=>o.value===v.profile_id))$('keibaRaceProfile').value=v.profile_id;
+if(v.exposure==='yes')$('exposure').value='yes';
 if(v.app!=='KeibaLabEvaluation'||![1,2].includes(v.schema)||!Array.isArray(v.top5)||!Array.isArray(v.top8)||!Array.isArray(v.scenarios)||v.scenarios.length!==3)throw Error('形式が違います');
 if(v.schema===2&&Array.isArray(v.roster)&&v.roster.length>=3){
 const roster=v.roster.map(x=>String(x).trim());if(new Set(roster).size!==roster.length||roster.some(x=>!x))throw Error('rosterに空欄または重複があります');
@@ -134,7 +153,12 @@ def main():
         index = index_path.read_text(encoding="utf-8")
         index = replace_function(index, "function generatePortfolios(){", "function renderGenerated", GENERATE)
         index = replace_function(index, "function renderGenerated", "function freeze", RENDER)
+        index = replace_function(index, "function renderPreds()", "function saveResult()", PRED_LIST)
         index = replace_function(index, "function importEvaluationPackage", "async function boot", IMPORT)
+        index = index.replace("$('tickets').addEventListener(", "$('tickets')&&$('tickets').addEventListener(", 1)
+        index = index.replace("入力内容と3券種45点を凍結保存します。", "5方式それぞれの買い目と配分を凍結保存します。")
+        index = index.replace("v0.7-draftで3券種の買い目を生成", "5方式で買い目を生成")
+        index = index.replace("v0.7-draft選定ロジックのJS移植版で生成します", "5方式の独立選定エンジンで生成します")
         index = index.replace("function exportEvaluationContext(){const rid=$('predRace').value;",
             "function exportEvaluationContext(){const profileId=document.getElementById('keibaRaceProfile')?.value||'standard';const rid=$('predRace').value;")
         index = index.replace("};download(new Blob([JSON.stringify(pack,null,2)]",
