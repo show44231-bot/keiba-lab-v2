@@ -28,7 +28,7 @@ function fixture(withAssessments = true) {
 
 const result = buildPortfolios(fixture(true));
 const audit = result.candidate_audit;
-assert.equal(result.selector_version, "v0.8.1-race-profile-aware");
+assert.equal(result.selector_version, "v0.9.0-five-ticket-modes");
 assert.equal(result.status, "FULL_FIELD_COMPLETE");
 assert.equal(audit.runner_count, 18);
 assert.equal(audit.expected_pair_count, 153);
