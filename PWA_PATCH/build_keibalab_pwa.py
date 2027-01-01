@@ -41,38 +41,33 @@ renderGenerated();
 RENDER = r"""function renderGenerated(){
 if(!generated)return;
 const a=generated.candidate_audit;
+const modes=generated.ticket_modes||[];
+const modeHtml=modes.map(mode=>{
+const rows=mode.tickets.map(t=>{
+const numbers=t.type==='trifecta'?t.order.join('→'):t.horses.join('-');
+return '<div class="listitem"><b>'+esc(t.type_label)+'</b> '+esc(numbers)+
+' <span class="meta">支持値 '+Number(t.support).toFixed(6)+' / 配分 ¥'+Number(t.stake_yen).toLocaleString()+'</span></div>';
+}).join('');
+return '<h3>'+esc(mode.id)+'｜'+esc(mode.label)+' '+mode.count+'/'+mode.max_points+'点</h3>'+
+'<p class="small muted">方式予算 ¥'+Number(mode.budget_yen).toLocaleString()+' / 投資合計 ¥'+Number(mode.total_stake_yen).toLocaleString()+'</p>'+rows;
+}).join('');
 let auditHtml='';
 if(a){
 const runnerRows=a.per_runner.map(x=>{
-const selected=x.selected_ticket_count;
+const selected=modes.reduce((n,m)=>n+m.tickets.filter(t=>(t.horses||t.order||[]).some(h=>String(h)===String(x.horse_no))).length,0);
 return '<div class="listitem"><b>'+esc(x.horse_no)+'番</b> · '+(x.top8?'Top8内':'Top8外')+
-' · 第三着残存 '+Number(x.third_place_survival_score).toFixed(1)+'点 · 補正A〜H '+(x.profile_adjusted_ability_score==null?'未算出':Number(x.profile_adjusted_ability_score).toFixed(1))+'点 · ペア候補 '+x.pair_candidate_count+
-'件 · 三連複候補 '+x.trio_candidate_count+'件 · 採用 三連複'+selected.trio_15+
-'/三連単'+selected.trifecta_20+'/馬連'+selected.quinella_10+
-'<div class="meta">'+esc(x.disposition)+'：'+esc(x.disposition_reason)+'</div></div>';
+' · 第三着残存 '+Number(x.third_place_survival_score).toFixed(1)+'点 · 補正A〜H '+(x.profile_adjusted_ability_score==null?'未算出':Number(x.profile_adjusted_ability_score).toFixed(1))+
+'点 · 馬連候補 '+x.pair_candidate_count+'件 · 三連複候補 '+x.trio_candidate_count+'件 · 5方式採用延べ '+selected+'件</div>';
 }).join('');
-auditHtml='<h3>全頭候補監査</h3><div class="notice">出走馬 '+a.runner_count+
-'頭。馬連 '+a.generated_pair_count+'/'+a.expected_pair_count+'件、三連複 '+
-a.generated_trio_count+'/'+a.expected_trio_count+'件、三連単順列 '+
-a.generated_trifecta_order_count+'/'+a.expected_trifecta_order_count+
-'件を全件生成。Top5/Top8による候補除外：なし。</div>'+
-'<details><summary>馬別の生成・選定状況（全'+a.per_runner.length+'頭）</summary>'+
-runnerRows+'</details>';
+auditHtml='<h3>全頭候補監査</h3><div class="notice">出走馬 '+a.runner_count+'頭。馬連ペア '+a.generated_pair_count+'/'+a.expected_pair_count+
+'件、三連複 '+a.generated_trio_count+'/'+a.expected_trio_count+'件、三連単順列 '+a.generated_trifecta_order_count+'/'+a.expected_trifecta_order_count+
+'件。Top5/Top8による候補除外：なし。</div><details><summary>馬別の生成・選定状況（全'+a.per_runner.length+'頭）</summary>'+runnerRows+'</details>';
 }
-const trioRows=generated.trio_15.tickets.map(x=>'<div class="listitem">'+x.horses.join('-')+
-' <span class="meta">'+esc(x.basis)+' / '+x.support+'</span></div>').join('');
-const trifectaRows=generated.trifecta_20.tickets.map(x=>'<div class="listitem">'+x.order.join('→')+
-' <span class="meta">'+x.support+'</span></div>').join('');
-const quinellaRows=generated.quinella_10.tickets.map(x=>'<div class="listitem">'+x.horses.join('-')+
-' <span class="meta">'+x.support+'</span></div>').join('');
-$('generatedOutput').innerHTML='<div class="tagline"><span class="pill green">3券種生成完了</span><span class="pill gold">'+esc(generated.profile_label||'標準')+'</span>'+
-'<span class="pill gold">'+esc(generated.selector_version)+'</span></div>'+
-'<p class="small muted">支持値は校正済み確率ではありません。1点100円・合計'+
-generated.combined_total_stake_yen.toLocaleString()+'円。</p>'+
-'<h3>三連複 '+generated.trio_15.count+'点</h3>'+trioRows+
-'<h3>三連単 '+generated.trifecta_20.count+'点</h3>'+trifectaRows+
-'<h3>馬連 '+generated.quinella_10.count+'点</h3>'+quinellaRows+
-auditHtml+'<div class="notice">'+generated.warnings.map(esc).join('<br>')+'</div>';
+const audit=generated.ticket_mode_audit||{};
+$('generatedOutput').innerHTML='<div class="tagline"><span class="pill green">5方式生成完了</span><span class="pill gold">'+esc(generated.profile_label||'標準')+'</span><span class="pill gold">'+esc(generated.selector_version)+'</span></div>'+
+'<p class="small muted">各方式最大 '+audit.max_points_per_mode+'点 / 各方式上限 ¥'+Number(audit.budget_per_mode_yen||0).toLocaleString()+
+' / 5方式合計 ¥'+Number(generated.five_mode_total_stake_yen||0).toLocaleString()+'。支持値は校正済み確率ではありません。</p>'+modeHtml+auditHtml+
+'<div class="notice">'+generated.warnings.map(esc).join('<br>')+'</div>';
 }
 
 """
@@ -84,7 +79,13 @@ rd.onload=()=>{
 try{
 const x=JSON.parse(rd.result);const v=x.evaluation_package||x;
 if(v.app!=='KeibaLabEvaluation'||![1,2].includes(v.schema)||!Array.isArray(v.top5)||!Array.isArray(v.top8)||!Array.isArray(v.scenarios)||v.scenarios.length!==3)throw Error('形式が違います');
-if(String(v.race_id)!==String($('predRace').value))throw Error('対象レースIDが現在の選択と一致しません');
+if(v.schema===2&&Array.isArray(v.roster)&&v.roster.length>=3){
+const roster=v.roster.map(x=>String(x).trim());if(new Set(roster).size!==roster.length||roster.some(x=>!x))throw Error('rosterに空欄または重複があります');
+const raceId=String(v.race_id),select=$('predRace');
+if(![...select.options].some(o=>o.value===raceId)){const opt=document.createElement('option');opt.value=raceId;opt.textContent=v.race_label||v.race_name||raceId;select.appendChild(opt);}
+select.value=raceId;$('roster').value=roster.join(',');
+if($('newRaceName'))$('newRaceName').value=v.race_label||v.race_name||'';
+}else if(String(v.race_id)!==String($('predRace').value))throw Error('対象レースIDが現在の選択と一致しません');
 if(v.top5.length!==5||v.top8.length!==8)throw Error('Top5は5頭、Top8は8頭必要です');
 const ids=new Set(splitList('roster'));
 if(ids.size&&[...v.top8,...v.top5].some(h=>!ids.has(String(h))))throw Error('Top5/Top8に出走馬一覧外の馬番があります');
@@ -160,9 +161,9 @@ def main():
         readme_path = app / "README.md"
         readme = readme_path.read_text(encoding="utf-8").replace("競馬ラボ V2.2", "競馬ラボ V2.3")
         readme = readme.replace("v0.7-draft選定器のJS移植による三連複15点・三連単20点・馬連10点生成",
-            "v0.8.0-full-field選定器による三連複15点・三連単20点・馬連10点生成（全出走馬の全組み合わせを先に生成）")
+            "v0.9.0-five-ticket-modes選定器による5方式独立生成（ワイド支持値を別計算、全頭母集団から選定）")
         readme += """
- 
+
 ## V2.3 全頭候補生成の修正
 - Top5/Top8は能力順位・同点解消にのみ使用し、候補生成の足切りには使用しない。
 - N頭の馬連はN×(N-1)/2、三連複はN×(N-1)×(N-2)/6、三連単順列はN×(N-1)×(N-2)を全件生成してから選ぶ。
@@ -170,8 +171,10 @@ def main():
 - KeibaLabEvaluation schema 2は全出走馬分のhorse_assessmentsとthird_place_survival_score（0〜100の相対評価スコア）を必要とする。的中確率ではない。
 - schema 1は後方互換で取り込めるが、構造化全頭評価は不足として監査に表示する。
 - サービスワーカーのキャッシュキーを更新し、selector-core.jsをオフラインキャッシュ対象に追加。
-- 回帰テスト：node PWA_PATCH/test-selector-core.cjs、node PWA_PATCH/test-race-profile-core.cjs、node PWA_PATCH/test-profile-selector-integration.cjs
-- 重賞別プロファイル：標準／中山金杯／京都金杯。選択状態は端末内に保存し、評価コンテキストJSONにも選択プロファイルとA〜H重みを添付する。
+- 回帰テスト：node PWA_PATCH/test-five-ticket-modes.cjs、node PWA_PATCH/test-selector-core.cjs、node PWA_PATCH/test-race-profile-core.cjs、node PWA_PATCH/test-profile-selector-integration.cjs
+- 重賞別プロファイル：標準／中山金杯／京都金杯。金杯プロファイルは最大8点／方式、通常は最大5点／方式。各方式の予算上限は20,000円、5方式合計上限100,000円。
+- 5方式：馬連単独、ワイド単独、馬連＋ワイド、三連複複合、三連単複合。ワイドは馬連順位を流用せず、シナリオ役割重なり＋第三着残存から別スコアを算出する。
+- KeibaLabEvaluation schema 2は未登録レースの馬番一覧を含められ、インポート時に一時選択肢として追加する。レース台帳・正式Replay系列への自動登録は行わない。
 """
         readme_path.write_text(readme, encoding="utf-8")
         if OUTPUT.exists():
