@@ -11,7 +11,9 @@
 
 検証ブランチのPWAをVercel previewへ配信し、390×844のiPhone相当ビューポートでChromium操作テストを実施した。
 
-- デプロイ：`keiba-lab-v2-deploy-mrj601ahy-show44231-5553.vercel.app`（READY、HTTP 200）
+- デプロイ：`keiba-lab-v2-deploy-by32ggd8f-show44231-5553.vercel.app`（READY、HTTP 200、PWA preview。productionには未反映）
+- 検証用共有URL：`https://keiba-lab-v2-deploy-by32ggd8f-show44231-5553.vercel.app/?_vercel_share=bRNzzCPgu3pmG2Ycrk4NfDl4MXsaNRcj`（2027-01-02 12:14 JSTまで）
+- 画面表記をV2.3に更新。サービスワーカーキャッシュ名も更新し、旧キャッシュを残さないようにした。
 - PWA selector：`v0.9.0-five-ticket-modes`
 - 京都金杯のschema 2評価JSONをインポート。レース選択肢、馬番1〜18、A〜H評価、TPS、3展開シナリオを自動入力。
 - プロファイルはJSONの`profile_id`を読み、`kyoto_kimpai`へ自動切替。
