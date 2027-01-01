@@ -1,0 +1,9 @@
+{
+  "name": "競馬ラボ V2.3",
+  "short_name": "競馬ラボ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#111827",
+  "lang": "ja"
+}
